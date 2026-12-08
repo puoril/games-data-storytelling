@@ -3,209 +3,381 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة بيانات الألعاب | Games Data Dashboard</title>
+<title>مختبر بيانات الألعاب | Games Data Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   :root{
-    --p900:#3C096C; --p700:#5A189A; --p600:#7B2CBF; --p500:#9D4EDD; --p400:#C77DFF; --p200:#E0AAFF; --p50:#F6EEFF;
-    --ink:#1E1430; --muted:#6B5E80; --line:#E7DDF5; --bg:#FAF7FE; --card:#FFFFFF;
+    --bg:#0B0816; --bg2:#100A20; --panel:#160F2C; --panel2:#1D1439; --line:rgba(199,125,255,.13); --line2:rgba(199,125,255,.28);
+    --txt:#F2ECFF; --mut:#A99DC6; --dim:#6F6492;
+    --v1:#5A189A; --v2:#7B2CBF; --v3:#9D4EDD; --v4:#C77DFF; --v5:#E0AAFF;
+    --cy:#4CC9F0; --pink:#FF5D8F; --amber:#FFC24B;
+    --num:"Space Grotesk","Tajawal",sans-serif;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  html,body{margin:0}
+  body{font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
   button{font-family:inherit;cursor:pointer}
-
-  /* ---------- Login ---------- */
-  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
-         background:linear-gradient(160deg,var(--p900),var(--p600))}
-  .login-card{background:var(--card);width:100%;max-width:380px;border-radius:18px;padding:32px 28px}
-  .login-card h1{margin:0 0 4px;font-size:22px;color:var(--p700)}
-  .login-card p.sub{margin:0 0 22px;color:var(--muted);font-size:14px}
-  .login-card label{display:block;font-size:14px;margin:14px 0 6px;font-weight:600}
-  .login-card input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit}
-  .login-card input:focus{outline:2px solid var(--p400);border-color:var(--p400)}
-  .btn{background:var(--p600);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:600}
-  .btn:hover{background:var(--p700)}
-  .login-card .btn{width:100%;margin-top:20px}
-  .err{color:#B00020;font-size:13px;min-height:18px;margin-top:8px}
-  .hint{margin-top:16px;background:var(--p50);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--p700)}
-
-  /* ---------- Dashboard ---------- */
-  #dash{display:none}
-  header{background:var(--p900);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  header h1{margin:0;font-size:20px}
-  header .who{font-size:13px;opacity:.85}
-  header .btn{background:transparent;border:1px solid rgba(255,255,255,.5);padding:8px 14px;font-size:13px}
-  main{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
-  .note{color:var(--muted);font-size:13px;margin:0 0 18px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .kpi .lbl{font-size:13px;color:var(--muted)}
-  .kpi .val{font-size:26px;font-weight:700;color:var(--p700);margin-top:4px}
-  .kpi .sm{font-size:12px;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-  .card h2{margin:0 0 2px;font-size:16px}
-  .card .q{margin:0 0 10px;font-size:13px;color:var(--muted)}
-  .card .insight{margin:10px 0 0;font-size:14px;background:var(--p50);border-right:4px solid var(--p600);padding:8px 12px;border-radius:6px}
-  .chart-box{position:relative;height:280px}
-  .tabs{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
-  .tab{border:1px solid var(--line);background:#fff;color:var(--p700);border-radius:999px;padding:5px 12px;font-size:13px}
-  .tab.on{background:var(--p600);color:#fff;border-color:var(--p600)}
-  .multiples{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-  .multiples .mini{position:relative;height:150px}
-  .full{grid-column:1/-1}
-  .card,.mini,.chart-box,.kpi{min-width:0}
-  .chart-box canvas,.mini canvas{max-width:100%}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
-  @media (max-width:640px){.grid{grid-template-columns:1fr}.multiples{grid-template-columns:repeat(2,1fr)}}
-
-  /* ---------- Fun upgrades ---------- */
-  header{background:linear-gradient(270deg,#240046,#5A189A,#7B2CBF,#3C096C);background-size:400% 400%;animation:hdr 14s ease infinite}
-  @keyframes hdr{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-  .hdr-actions{display:flex;gap:8px}
-  header .btn.play{background:#fff;color:var(--p700);border-color:#fff;font-weight:800}
-  .kpi{position:relative;transition:transform .2s,box-shadow .2s}
-  .kpi:hover,.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(90,24,154,.12)}
-  .card{transition:transform .2s,box-shadow .2s}
-  .kpi .ico{position:absolute;left:14px;top:12px;font-size:24px;opacity:.9}
-
-  /* ---------- Floating mini game ---------- */
+  .num{font-family:var(--num);letter-spacing:-.01em}
+  svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
   [hidden]{display:none!important}
-  #gameWin{position:fixed;left:20px;bottom:20px;width:300px;z-index:50;border-radius:18px;overflow:hidden;
-           background:#10002B;box-shadow:0 18px 40px rgba(16,0,43,.45),0 0 0 2px rgba(199,125,255,.5);
-           animation:winIn .35s cubic-bezier(.2,1.4,.4,1)}
-  @keyframes winIn{from{transform:translateY(40px) scale(.8);opacity:0}}
-  .gw-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;cursor:move;user-select:none;
-           background:linear-gradient(90deg,#5A189A,#7B2CBF);color:#fff;font-weight:800;font-size:14px;touch-action:none}
-  .gw-head button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:8px;width:26px;height:26px;font-size:14px;line-height:1}
-  .gw-hud{display:flex;justify-content:space-between;padding:6px 12px;color:#E0D2F5;font-size:13px;font-weight:700;background:#1b0540}
-  #gameCv{display:block;width:300px;height:360px;touch-action:none;cursor:pointer}
+
+  /* ================= Login ================= */
+  #login{min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr;position:relative;overflow:hidden;
+         background:radial-gradient(900px 500px at 80% 10%,rgba(123,44,191,.35),transparent 60%),
+                    radial-gradient(700px 500px at 10% 90%,rgba(76,201,240,.12),transparent 60%),var(--bg)}
+  .floor{position:absolute;inset:auto -20% -10% -20%;height:55%;pointer-events:none;
+         background-image:linear-gradient(rgba(199,125,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(199,125,255,.22) 1px,transparent 1px);
+         background-size:60px 60px;transform:perspective(500px) rotateX(62deg);transform-origin:bottom;
+         mask-image:linear-gradient(to top,#000 10%,transparent 85%);-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);
+         animation:floor 6s linear infinite}
+  @keyframes floor{to{background-position:0 60px}}
+  .hero{position:relative;padding:56px 64px;display:flex;flex-direction:column;justify-content:center;gap:26px;z-index:1}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+        background:linear-gradient(135deg,var(--v2),var(--v4));box-shadow:0 0 24px rgba(157,78,221,.55)}
+  .logo svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8}
+  .brand b{font-family:var(--num);font-size:15px;letter-spacing:.14em;color:var(--v5)}
+  .brand small{display:block;color:var(--mut);font-size:12px;letter-spacing:0}
+  .hero h1{margin:0;font-size:clamp(34px,4.2vw,56px);line-height:1.15;font-weight:800;max-width:620px}
+  .hero h1 span{background:linear-gradient(90deg,var(--v5),var(--v3) 55%,var(--cy));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{margin:0;color:var(--mut);font-size:17px;max-width:520px}
+  .hero-stats{display:flex;gap:14px;flex-wrap:wrap}
+  .hs{border:1px solid var(--line);background:rgba(22,15,44,.6);backdrop-filter:blur(8px);border-radius:14px;padding:12px 18px;min-width:120px}
+  .hs .num{font-size:26px;font-weight:700;color:var(--txt)}
+  .hs div:last-child{font-size:12px;color:var(--mut)}
+  .login-side{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;padding:32px}
+  .login-card{width:100%;max-width:380px;border-radius:22px;padding:34px 30px;position:relative;
+              background:linear-gradient(180deg,rgba(29,20,57,.92),rgba(22,15,44,.92));border:1px solid var(--line2);
+              box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.02) inset}
+  .login-card::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;pointer-events:none;
+              background:linear-gradient(140deg,var(--v4),transparent 40%,transparent 60%,var(--cy));
+              -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.6}
+  .login-card h2{margin:0 0 4px;font-size:22px}
+  .login-card .sub{margin:0 0 22px;color:var(--mut);font-size:14px}
+  .field{position:relative;margin-bottom:14px}
+  .field label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+  .field input{width:100%;padding:12px 42px 12px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(11,8,22,.7);
+               color:var(--txt);font-size:15px;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+  .field input:focus{outline:0;border-color:var(--v4);box-shadow:0 0 0 4px rgba(157,78,221,.18)}
+  .field svg{position:absolute;right:14px;bottom:13px;color:var(--dim)}
+  .btn-main{width:100%;margin-top:8px;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:800;color:#fff;
+            background:linear-gradient(90deg,var(--v2),var(--v3));box-shadow:0 10px 30px rgba(123,44,191,.45);transition:transform .15s,box-shadow .15s}
+  .btn-main:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(123,44,191,.6)}
+  .err{color:var(--pink);font-size:13px;min-height:20px;margin-top:8px}
+  .demo-hint{margin-top:14px;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut);
+             border:1px dashed var(--line2);border-radius:12px;padding:10px 12px}
+  .demo-hint code{font-family:var(--num);color:var(--v5);background:rgba(157,78,221,.15);padding:1px 7px;border-radius:6px}
+  .login-foot{position:absolute;bottom:18px;inset-inline:0;text-align:center;color:var(--dim);font-size:12px;z-index:1}
+
+  /* ================= Dashboard shell ================= */
+  #dash{display:none;min-height:100vh;grid-template-columns:250px 1fr}
+  #dash.on{display:grid}
+  aside{position:sticky;top:0;height:100vh;background:var(--bg2);border-left:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:22px}
+  aside .brand b{font-size:12px;letter-spacing:.1em;white-space:nowrap}
+  .nav-title{font-size:11px;color:var(--dim);letter-spacing:.12em;margin:0 10px 6px;font-family:var(--num)}
+  .nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--mut);text-decoration:none;font-size:14px;transition:background .15s,color .15s}
+  .nav a .n{font-family:var(--num);font-size:11px;color:var(--dim);margin-inline-start:auto}
+  .nav a:hover,.nav a.on{background:rgba(157,78,221,.12);color:var(--txt)}
+  .nav a.on{box-shadow:inset -3px 0 0 var(--v4)}
+  .play-btn{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line2);color:var(--txt);font-weight:700;font-size:14px;
+            background:linear-gradient(135deg,rgba(123,44,191,.35),rgba(76,201,240,.12))}
+  .play-btn:hover{border-color:var(--v4)}
+  .play-btn small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+  .user{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+  .avatar{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--num);font-weight:700;background:linear-gradient(135deg,var(--v2),var(--cy))}
+  .user div{font-size:13px;line-height:1.3}.user small{color:var(--mut)}
+  .user button{margin-inline-start:auto;background:none;border:0;color:var(--mut);padding:6px;border-radius:8px}
+  .user button:hover{color:var(--pink);background:rgba(255,93,143,.1)}
+
+  main{padding:26px 30px 50px;min-width:0}
+  .topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .crumb{font-size:12px;color:var(--dim);font-family:var(--num);letter-spacing:.08em}
+  .topbar h1{margin:2px 0 0;font-size:26px;font-weight:800}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+
+  /* story banner */
+  .story{position:relative;overflow:hidden;border-radius:20px;padding:26px 28px;margin-bottom:18px;border:1px solid var(--line2);
+         background:radial-gradient(500px 220px at 90% 0%,rgba(157,78,221,.45),transparent 70%),
+                    radial-gradient(400px 220px at 0% 100%,rgba(76,201,240,.16),transparent 70%),linear-gradient(135deg,#1E1240,#140D2A)}
+  .story::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+         background-image:radial-gradient(rgba(224,170,255,.25) 1px,transparent 1px);background-size:18px 18px;
+         mask-image:linear-gradient(90deg,transparent,#000);-webkit-mask-image:linear-gradient(90deg,transparent,#000)}
+  .story .tag{font-size:12px;color:var(--v5);letter-spacing:.12em;font-family:var(--num)}
+  .story h2{margin:6px 0 6px;font-size:clamp(20px,2.3vw,28px);font-weight:800;max-width:780px;position:relative;z-index:1}
+  .story h2 em{font-style:normal;color:var(--v4)}
+  .story h2 em.c{color:var(--cy)} .story h2 em.p{color:var(--pink)}
+  .story p{margin:0;color:var(--mut);max-width:700px;position:relative;z-index:1}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+  .kpi:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .kpi-top{display:flex;align-items:center;justify-content:space-between;color:var(--mut);font-size:13px}
+  .kpi-ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(157,78,221,.14);color:var(--v4)}
+  .kpi .val{font-size:30px;font-weight:700;margin:8px 0 0;line-height:1.1}
+  .kpi .sm{font-size:12px;color:var(--mut)}
+  .kpi .delta{font-family:var(--num);font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;margin-inline-start:6px}
+  .up{color:#5BE7A9;background:rgba(91,231,169,.12)} .dn{color:var(--pink);background:rgba(255,93,143,.12)}
+  .spark{position:absolute;left:0;bottom:0;width:38%;height:38px;opacity:.55;pointer-events:none}
+  .kpi .sm,.kpi .val{position:relative;z-index:1}
+
+  /* chapters */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;min-width:0;display:flex;flex-direction:column;scroll-margin-top:20px}
+  .card.full{grid-column:1/-1}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .ch{font-family:var(--num);font-size:12px;color:var(--v4);letter-spacing:.1em}
+  .card h3{margin:2px 0 2px;font-size:18px;font-weight:800}
+  .card .q{margin:0;color:var(--mut);font-size:13px}
+  .seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--bg2);border:1px solid var(--line)}
+  .seg button{border:0;background:none;color:var(--mut);font-size:13px;padding:6px 12px;border-radius:8px;transition:all .15s}
+  .seg button.on{background:linear-gradient(90deg,var(--v2),var(--v3));color:#fff;box-shadow:0 4px 14px rgba(123,44,191,.4)}
+  .chart-box{position:relative;height:290px;min-width:0}
+  .multiples{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .mini{position:relative;height:170px;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px}
+  .insight{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:12px;font-size:14px;
+           background:linear-gradient(90deg,rgba(157,78,221,.13),rgba(157,78,221,.03));border:1px solid var(--line)}
+  .insight svg{color:var(--v4);margin-top:3px}
+  .insight b{color:var(--v5);font-weight:700}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:-4px 0 8px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+  footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--dim);font-size:12px}
+
+  /* ================= Floating mini game ================= */
+  #gameWin{position:fixed;left:22px;bottom:22px;width:300px;z-index:50;border-radius:18px;overflow:hidden;background:var(--bg2);
+           border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 40px rgba(123,44,191,.25);animation:winIn .4s cubic-bezier(.2,1.3,.4,1)}
+  @keyframes winIn{from{transform:translateY(30px) scale(.9);opacity:0}}
+  .gw-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;cursor:move;user-select:none;touch-action:none;
+           background:linear-gradient(90deg,rgba(123,44,191,.5),rgba(76,201,240,.15));border-bottom:1px solid var(--line)}
+  .gw-head b{font-size:14px;display:flex;align-items:center;gap:8px}
+  .gw-head .live{width:7px;height:7px;border-radius:50%;background:#5BE7A9;box-shadow:0 0 8px #5BE7A9}
+  .gw-head button{background:rgba(255,255,255,.08);border:0;color:var(--txt);border-radius:8px;width:26px;height:26px;display:inline-grid;place-items:center}
+  .gw-head button:hover{background:rgba(255,255,255,.18)}
+  .gw-hud{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:12px;color:var(--mut)}
+  .gw-hud .num{color:var(--txt);font-size:15px;font-weight:700;margin-inline-start:4px}
+  .lives{display:flex;gap:4px}.lives i{width:16px;height:5px;border-radius:3px;background:var(--v4);box-shadow:0 0 6px var(--v3)}
+  .lives i.off{background:rgba(255,255,255,.12);box-shadow:none}
+  #gameCv{display:block;width:300px;height:340px;touch-action:none;cursor:pointer}
   #gameWin.min #gameCv,#gameWin.min .gw-hud{display:none}
-  #fab{position:fixed;left:20px;bottom:20px;z-index:50;width:60px;height:60px;border-radius:50%;border:0;font-size:28px;
-       background:linear-gradient(135deg,#7B2CBF,#C77DFF);box-shadow:0 10px 24px rgba(90,24,154,.45);animation:bob 2.4s ease-in-out infinite}
-  @keyframes bob{50%{transform:translateY(-6px)}}
-  @media (max-width:640px){#gameWin{left:10px;bottom:10px;width:260px}#gameCv{width:260px;height:300px}}
+
+  @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.multiples{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:900px){
+    #login{grid-template-columns:1fr}.hero{padding:40px 24px 10px}.hero-stats{display:none}
+    #dash.on{display:block} aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 16px;border-left:0;border-bottom:1px solid var(--line)}
+    .nav,.nav-title{display:none} .play-btn{width:auto} .user{margin:0 auto 0 0}
+    main{padding:20px 16px 40px}.grid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){.kpis{grid-template-columns:1fr}.multiples{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #gameWin{left:10px;bottom:10px;width:260px}#gameCv{width:260px;height:290px}}
 </style>
 </head>
 <body>
 
 <!-- ================= Login screen ================= -->
 <section id="login">
-  <div class="login-card">
-    <h1>لوحة بيانات الألعاب 🎮</h1>
-    <p class="sub">Games Data Dashboard — سجّل الدخول لعرض اللوحة</p>
-    <form id="loginForm" autocomplete="off">
-      <label for="user">اسم المستخدم</label>
-      <input id="user" type="text" placeholder="Username">
-      <label for="pass">كلمة المرور</label>
-      <input id="pass" type="password" placeholder="Password">
-      <button class="btn" type="submit">دخول</button>
-      <div class="err" id="err"></div>
-    </form>
-    <div class="hint">للتجربة (Demo): اسم المستخدم <b>player</b> — كلمة المرور <b>2026</b></div>
+  <div class="floor"></div>
+  <div class="hero">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.6 14a3 3 0 0 0 5.3 2.5L9 14h6l2.1 2.5a3 3 0 0 0 5.3-2.5l-1.2-5.8A4 4 0 0 0 17.3 5z"/></svg></div>
+      <div><b>GAMES DATA LAB</b><small>مختبر بيانات الألعاب</small></div>
+    </div>
+    <h1>من أرقام اللاعبين<br>إلى <span>قصة واضحة</span> لصاحب القرار</h1>
+    <p>لوحة تحليلية تكشف ماذا يلعب اللاعبون، وأين تسوء تجربتهم، ومتى يزيدون، وكيف نعرض ذلك برسوم صادقة.</p>
+    <div class="hero-stats">
+      <div class="hs"><div class="num">9</div><div>ألعاب محلَّلة</div></div>
+      <div class="hs"><div class="num">5</div><div>مناطق</div></div>
+      <div class="hs"><div class="num">36</div><div>شهراً من البيانات</div></div>
+      <div class="hs"><div class="num">34</div><div>خطوة تحليل بالكود</div></div>
+    </div>
   </div>
+  <div class="login-side">
+    <div class="login-card">
+      <h2>تسجيل الدخول</h2>
+      <p class="sub">ادخل إلى لوحة تحليل اللاعبين</p>
+      <form id="loginForm" autocomplete="off">
+        <div class="field">
+          <label for="user">اسم المستخدم</label>
+          <input id="user" type="text" placeholder="Username">
+          <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </div>
+        <div class="field">
+          <label for="pass">كلمة المرور</label>
+          <input id="pass" type="password" placeholder="Password">
+          <svg class="i" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <button class="btn-main" type="submit">دخول</button>
+        <div class="err" id="err"></div>
+      </form>
+      <div class="demo-hint">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span>حساب العرض: <code>player</code> / <code>2026</code></span>
+      </div>
+    </div>
+  </div>
+  <div class="login-foot">أكاديمية سدايا · الهيئة السعودية للبيانات والذكاء الاصطناعي</div>
 </section>
 
 <!-- ================= Dashboard ================= -->
 <section id="dash">
-  <header>
-    <div>
-      <h1>لوحة بيانات الألعاب — Games Data Dashboard</h1>
-      <div class="who">مشروع سرد القصص بالبيانات · أكاديمية سدايا</div>
+  <aside>
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.6 14a3 3 0 0 0 5.3 2.5L9 14h6l2.1 2.5a3 3 0 0 0 5.3-2.5l-1.2-5.8A4 4 0 0 0 17.3 5z"/></svg></div>
+      <div><b>GAMES DATA LAB</b><small>مختبر بيانات الألعاب</small></div>
     </div>
-    <div class="hdr-actions"><button class="btn play" id="goPlay">🎮 العب</button><button class="btn" id="logout">تسجيل خروج</button></div>
-  </header>
+    <div>
+      <div class="nav-title">STORY</div>
+      <nav class="nav" id="nav">
+        <a href="#c1" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ماذا يلعبون؟<span class="n">01</span></a>
+        <a href="#c2"><svg class="i" viewBox="0 0 24 24"><path d="M4 21V4h11l-1 4h6v9h-9l1-4H4"/></svg>العدد أم المعدل؟<span class="n">02</span></a>
+        <a href="#c3"><svg class="i" viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 3"/></svg>متى يزيدون؟<span class="n">03</span></a>
+        <a href="#c4"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>المناطق<span class="n">04</span></a>
+        <a href="#c5"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>مفارقة الرضا<span class="n">05</span></a>
+        <a href="#c6"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>قاعدة النشر<span class="n">06</span></a>
+      </nav>
+    </div>
+    <button class="play-btn" id="goPlay">
+      <svg class="i" viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.6 14a3 3 0 0 0 5.3 2.5L9 14h6l2.1 2.5a3 3 0 0 0 5.3-2.5l-1.2-5.8A4 4 0 0 0 17.3 5z"/></svg>
+      <span>استراحة اللاعب<small>لعبة صيّاد البيانات</small></span>
+    </button>
+    <div class="user">
+      <div class="avatar">P</div>
+      <div>player<br><small>حساب عرض</small></div>
+      <button id="logout" title="تسجيل خروج"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button>
+    </div>
+  </aside>
 
   <main>
-    <p class="note">جميع البيانات افتراضية لأغراض التدريب، ومأخوذة من تحليلات الـ Notebook في هذا المستودع.</p>
+    <div class="topbar">
+      <div>
+        <div class="crumb">DASHBOARD / PLAYERS</div>
+        <h1>لوحة تحليل اللاعبين</h1>
+      </div>
+      <div class="chips">
+        <span class="chip"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="num">2023 – 2025</span></span>
+        <span class="chip"><span class="dot"></span>بيانات افتراضية للتدريب</span>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="tag">THE STORY IN ONE LINE</div>
+      <h2>اللاعبون يحبون <em>RPG</em>، ويشتكون من <em class="p">Puzzle</em>، ويزيدون في <em class="c">الصيف</em>، والمتوسط العام قد يخدعك.</h2>
+      <p>ست محطات تحليل، كل محطة تجيب عن سؤال واحد يهم صاحب القرار.</p>
+    </div>
 
     <div class="kpis">
-      <div class="kpi"><span class="ico">🏆</span><div class="lbl">أكثر نوع لعب</div><div class="val">RPG</div><div class="sm">15 ساعة أسبوعياً · تقييم 4.7</div></div>
-      <div class="kpi"><span class="ico">🚩</span><div class="lbl">أعلى معدل بلاغات</div><div class="val">Puzzle</div><div class="sm">14.6 بلاغ لكل 1,000 لاعب</div></div>
-      <div class="kpi"><span class="ico">🔥</span><div class="lbl">ذروة اللاعبين</div><div class="val">يوليو</div><div class="sm">أعلى من المتوسط بـ 44%</div></div>
-      <div class="kpi"><span class="ico">⭐</span><div class="lbl">الرضا العام 2025</div><div class="val" data-count="3.96">3.96</div><div class="sm">نزل رغم تحسن كل المناطق</div></div>
+      <div class="kpi">
+        <div class="kpi-top">الأكثر لعباً<span class="kpi-ico"><svg class="i" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span></div>
+        <div class="val num">RPG</div>
+        <div class="sm"><span class="num">15</span> ساعة أسبوعياً · تقييم <span class="num">4.7</span></div>
+        <svg class="spark" id="sp1"></svg>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top">أعلى معدل بلاغات<span class="kpi-ico"><svg class="i" viewBox="0 0 24 24"><path d="M4 21V4h11l-1 4h6v9h-9l1-4H4"/></svg></span></div>
+        <div class="val num">Puzzle</div>
+        <div class="sm"><span class="num">14.6</span> لكل 1,000 لاعب</div>
+        <svg class="spark" id="sp2"></svg>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top">ذروة اللاعبين<span class="kpi-ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8 3 3"/></svg></span></div>
+        <div class="val">يوليو<span class="delta up num" dir="ltr">+44%</span></div>
+        <div class="sm">فوق متوسط السنة</div>
+        <svg class="spark" id="sp3"></svg>
+      </div>
+      <div class="kpi">
+        <div class="kpi-top">الرضا العام 2025<span class="kpi-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span></div>
+        <div class="val num">3.96<span class="delta dn num" dir="ltr">−0.17</span></div>
+        <div class="sm">نزل رغم تحسّن كل المناطق</div>
+        <svg class="spark" id="sp4"></svg>
+      </div>
     </div>
-
 
     <div class="grid">
-      <!-- 1. Genres -->
-      <div class="card">
-        <h2>أنواع الألعاب</h2>
-        <p class="q">أي نوع يُلعب أكثر، ويُصرف عليه أكثر، ويُقيَّم أعلى؟</p>
-        <div class="tabs" id="genreTabs">
-          <button class="tab on" data-k="hours">ساعات اللعب</button>
-          <button class="tab" data-k="spend">الصرف (ريال)</button>
-          <button class="tab" data-k="rating">التقييم</button>
+      <!-- 01 Genres -->
+      <div class="card" id="c1">
+        <div class="card-head">
+          <div><div class="ch">CHAPTER 01</div><h3>ماذا يلعب اللاعبون؟</h3><p class="q">أي نوع يُلعب أكثر، ويُصرف عليه أكثر، ويُقيَّم أعلى؟</p></div>
+          <div class="seg" id="genreTabs"><button class="on" data-k="hours">الساعات</button><button data-k="spend">الصرف</button><button data-k="rating">التقييم</button></div>
         </div>
         <div class="chart-box"><canvas id="genreChart"></canvas></div>
-        <p class="insight">Sports الأكثر صرفاً لكن تقييمه الأقل — الصرف لا يعني أن اللعبة محبوبة أكثر.</p>
+        <p class="insight"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span><b>الصرف لا يعني الحب:</b> Sports الأكثر صرفاً لكن تقييمه الأقل، وRPG يجمع اللعب والتقييم.</span></p>
       </div>
 
-      <!-- 2. Reports count vs rate -->
-      <div class="card">
-        <h2>البلاغات: العدد مقابل المعدل</h2>
-        <p class="q">أي لعبة تجربتها أسوأ فعلاً؟</p>
-        <div class="tabs" id="repTabs">
-          <button class="tab on" data-k="count">بالعدد</button>
-          <button class="tab" data-k="rate">لكل 1,000 لاعب</button>
+      <!-- 02 Count vs rate -->
+      <div class="card" id="c2">
+        <div class="card-head">
+          <div><div class="ch">CHAPTER 02</div><h3>العدد أم المعدل؟</h3><p class="q">أي لعبة تجربتها أسوأ فعلاً؟</p></div>
+          <div class="seg" id="repTabs"><button class="on" data-k="count">بالعدد</button><button data-k="rate">لكل 1,000 لاعب</button></div>
         </div>
         <div class="chart-box"><canvas id="repChart"></canvas></div>
-        <p class="insight">بالعدد Shooter الأول، لكن بالمعدل Puzzle هو الأسوأ لأن لاعبيه أقل.</p>
+        <p class="insight"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span><b>المعدل أعدل من العدد:</b> بالعدد Shooter الأول، وبالمعدل Puzzle هو الأسوأ لأن لاعبيه أقل.</span></p>
       </div>
 
-      <!-- 3. Monthly players -->
-      <div class="card full">
-        <h2>اللاعبون شهرياً: الفعلي مقابل المتوقع (2023–2025)</h2>
-        <p class="q">متى زاد اللاعبون أكثر من المتوقع بأكثر من 15%؟</p>
-        <div class="chart-box" style="height:300px"><canvas id="monthChart"></canvas></div>
-        <p class="insight">3 قمم غير معتادة: مارس 2024 (+22%) مع تحديث كبير، يناير 2025 (+18%) مع بطولة، نوفمبر 2025 (+27%) مع موسم جديد.</p>
+      <!-- 03 Monthly -->
+      <div class="card full" id="c3">
+        <div class="card-head">
+          <div><div class="ch">CHAPTER 03</div><h3>متى يزيد اللاعبون؟</h3><p class="q">الفعلي مقابل المتوقع شهرياً، والنقاط الوردية تجاوزت المتوقع بأكثر من 15%.</p></div>
+          <div class="legend"><span><i style="background:var(--v4)"></i>الفعلي</span><span><i style="background:repeating-linear-gradient(90deg,var(--cy) 0 4px,transparent 4px 7px)"></i>المتوقع</span><span><i style="background:var(--pink);height:8px;width:8px;border-radius:50%"></i>قمة غير معتادة</span></div>
+        </div>
+        <div class="chart-box" style="height:310px"><canvas id="monthChart"></canvas></div>
+        <p class="insight"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span><b>3 قمم غير معتادة:</b> مارس 2024 (+22%) مع تحديث كبير، يناير 2025 (+18%) مع بطولة، نوفمبر 2025 (+27%) مع موسم جديد.</span></p>
       </div>
 
-      <!-- 4. Regions small multiples -->
-      <div class="card full">
-        <h2>اللاعبون حسب المنطقة (2025)</h2>
-        <p class="q">المقياس الموحد يقارن الحجم، والمستقل يوضح النمط.</p>
-        <div class="tabs" id="scaleTabs">
-          <button class="tab on" data-k="shared">مقياس موحد</button>
-          <button class="tab" data-k="free">مقياس مستقل</button>
+      <!-- 04 Regions -->
+      <div class="card full" id="c4">
+        <div class="card-head">
+          <div><div class="ch">CHAPTER 04</div><h3>اللاعبون حسب المنطقة · 2025</h3><p class="q">المقياس الموحد يقارن الحجم، والمستقل يكشف النمط داخل كل منطقة.</p></div>
+          <div class="seg" id="scaleTabs"><button class="on" data-k="shared">مقياس موحد</button><button data-k="free">مقياس مستقل</button></div>
         </div>
         <div class="multiples" id="multiples"></div>
-        <p class="insight">السعودية والخليج وأمريكا ترتفع في الصيف، أوروبا ترتفع في الشتاء، وآسيا تنمو بثبات.</p>
+        <p class="insight"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span><b>كل منطقة لها موسم:</b> السعودية والخليج وأمريكا ترتفع صيفاً، أوروبا شتاءً، وآسيا تنمو بثبات.</span></p>
       </div>
 
-      <!-- 5. Satisfaction reversal -->
-      <div class="card">
-        <h2>رضا اللاعبين حسب المنطقة</h2>
-        <p class="q">لماذا نزل المتوسط العام رغم تحسن كل منطقة؟</p>
+      <!-- 05 Satisfaction -->
+      <div class="card" id="c5">
+        <div class="card-head">
+          <div><div class="ch">CHAPTER 05</div><h3>مفارقة الرضا</h3><p class="q">لماذا نزل المتوسط العام رغم تحسّن كل منطقة؟</p></div>
+          <div class="legend"><span><i style="background:#5B4A8B"></i>2024</span><span><i style="background:var(--v4)"></i>2025</span></div>
+        </div>
         <div class="chart-box"><canvas id="satChart"></canvas></div>
-        <p class="insight">زاد لاعبو أوروبا وآسيا في 2025 وتقييمهم أقل، فسحبوا المتوسط العام لتحت.</p>
+        <p class="insight"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span><b>المتوسط قد يخدع:</b> زاد لاعبو أوروبا وآسيا في 2025 وتقييمهم أقل، فسحبوا المتوسط العام لتحت.</span></p>
       </div>
 
-      <!-- 6. Publication rule -->
-      <div class="card">
-        <h2>قاعدة النشر — لعبة Puzzle</h2>
-        <p class="q">ننشر المعدل فقط إذا وُجد 10 بلاغات و1,000 لاعب على الأقل.</p>
+      <!-- 06 Publication rule -->
+      <div class="card" id="c6">
+        <div class="card-head">
+          <div><div class="ch">CHAPTER 06</div><h3>قاعدة النشر · لعبة Puzzle</h3><p class="q">ننشر المعدل فقط عند 10 بلاغات و1,000 لاعب على الأقل.</p></div>
+        </div>
         <div class="chart-box"><canvas id="pubChart"></canvas></div>
-        <p class="insight">أوروبا محجوبة (6 بلاغات، 380 لاعب) — أعلى معدل جاء من أصغر عينة.</p>
+        <p class="insight"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span><b>أوروبا محجوبة:</b> 6 بلاغات و380 لاعب فقط. أعلى معدل جاء من أصغر عينة.</span></p>
       </div>
     </div>
+
+    <footer>
+      <span>إعداد: ليان عايض (Layan Ayedh) · مسار علم البيانات — تصوير البيانات وسرد القصص</span>
+      <span>أكاديمية سدايا · الهيئة السعودية للبيانات والذكاء الاصطناعي</span>
+    </footer>
   </main>
 
-
   <!-- ================= Floating mini game ================= -->
-  <button id="fab" title="العب" hidden>🎮</button>
   <div id="gameWin" hidden>
     <div class="gw-head" id="gwHead">
-      <span>🕹️ صيّاد البيانات</span>
-      <span><button id="gwMin" title="تصغير">–</button> <button id="gwClose" title="إغلاق">✕</button></span>
+      <b><span class="live"></span>صيّاد البيانات</b>
+      <span>
+        <button id="gwMin" title="تصغير"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 12h14"/></svg></button>
+        <button id="gwClose" title="إغلاق"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </span>
     </div>
-    <div class="gw-hud"><span>⭐ <b id="gwScore">0</b></span><span id="gwLives">💜💜💜</span><span>🏆 <b id="gwBest">0</b></span></div>
-    <canvas id="gameCv" width="300" height="360"></canvas>
+    <div class="gw-hud">
+      <span>النقاط<span class="num" id="gwScore">0</span></span>
+      <span class="lives" id="gwLives"><i></i><i></i><i></i></span>
+      <span>الأفضل<span class="num" id="gwBest">0</span></span>
+    </div>
+    <canvas id="gameCv" width="300" height="340"></canvas>
   </div>
-
-  <footer>إعداد: ليان عايض (Layan Ayedh) · مسار علم البيانات — تصوير البيانات وسرد القصص · أكاديمية سدايا</footer>
 </section>
 
 <script>
@@ -214,8 +386,9 @@ const DEMO_USER = "player", DEMO_PASS = "2026";
 const loginEl = document.getElementById("login"), dashEl = document.getElementById("dash");
 let built = false;
 
-function showDash(){ loginEl.style.display = "none"; dashEl.style.display = "block"; if(!built){ buildDashboard(); built = true; } if(window.openGameOnLogin) openGameOnLogin(); }
-function showLogin(){ dashEl.style.display = "none"; loginEl.style.display = "flex"; }
+function showDash(){ loginEl.style.display = "none"; dashEl.classList.add("on"); window.scrollTo(0,0);
+  if(!built){ buildDashboard(); built = true; } if(window.openGameOnLogin) openGameOnLogin(); }
+function showLogin(){ dashEl.classList.remove("on"); loginEl.style.display = "grid"; if(window.closeGame) closeGame(); }
 
 document.getElementById("loginForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -226,12 +399,11 @@ document.getElementById("loginForm").addEventListener("submit", e => {
   if(u === DEMO_USER && p === DEMO_PASS){ err.textContent = ""; showDash(); }
   else { err.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة"; }
 });
-document.getElementById("logout").addEventListener("click", () => {
-  document.getElementById("pass").value = ""; showLogin();
-});
+document.getElementById("logout").addEventListener("click", () => { document.getElementById("pass").value = ""; showLogin(); });
 
 /* ---------- Data (same as the notebook) ---------- */
-const P = {p900:"#3C096C", p700:"#5A189A", p600:"#7B2CBF", p500:"#9D4EDD", p400:"#C77DFF", p200:"#E0AAFF"};
+const C = {v1:"#5A189A", v2:"#7B2CBF", v3:"#9D4EDD", v4:"#C77DFF", v5:"#E0AAFF", cy:"#4CC9F0", pink:"#FF5D8F", amber:"#FFC24B",
+           mut:"#A99DC6", dim:"#6F6492", grid:"rgba(199,125,255,.08)", muted:"#4B3D78"};
 
 const genres = ["Action","Puzzle","Sports","RPG","Strategy","Casual"];
 const genreData = {
@@ -266,210 +438,286 @@ const wavg = (s,n) => s.reduce((a,v,i)=>a+v*n[i],0) / n.reduce((a,b)=>a+b,0);
 const pubRegions = ["Saudi","Gulf","Europe","Asia","America"];
 const pubReports = [76,64,6,15,21], pubPlayers = [5200,4300,380,1250,1370];
 
+/* ---------- Small helpers ---------- */
+function sparkline(id, vals, color){
+  const el = document.getElementById(id), w = 160, h = 42, mx = Math.max(...vals), mn = Math.min(...vals);
+  const pts = vals.map((v,i)=>[i/(vals.length-1)*w, h-4-(v-mn)/((mx-mn)||1)*(h-10)]);
+  const d = pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+  el.setAttribute("viewBox",`0 0 ${w} ${h}`); el.setAttribute("preserveAspectRatio","none");
+  el.innerHTML = `<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".35"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d} L${w} ${h} L0 ${h} Z" fill="url(#g${id})"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2"/>`;
+}
+function vGrad(ctx, area, top, bottom){
+  const g = ctx.createLinearGradient(0, area.top, 0, area.bottom); g.addColorStop(0, top); g.addColorStop(1, bottom); return g;
+}
+function hGrad(ctx, area, a, b){
+  const g = ctx.createLinearGradient(area.right, 0, area.left, 0); g.addColorStop(0, a); g.addColorStop(1, b); return g;
+}
+
 /* ---------- Charts ---------- */
 function buildDashboard(){
-  Chart.defaults.font.family = '"Segoe UI",Tahoma,Arial,sans-serif';
-  Chart.defaults.color = "#4A3F5C";
-  const valueLabels = {   // writes the value on top of each bar
+  Chart.defaults.font.family = '"Space Grotesk","Tajawal",sans-serif';
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = C.mut;
+  Chart.defaults.borderColor = C.grid;
+  Object.assign(Chart.defaults.plugins.tooltip, {backgroundColor:"rgba(16,10,32,.95)", borderColor:"rgba(199,125,255,.35)", borderWidth:1,
+    titleColor:"#F2ECFF", bodyColor:"#D9CEF5", padding:10, cornerRadius:10, displayColors:true, boxPadding:4});
+  Chart.defaults.plugins.legend.display = false;
+
+  sparkline("sp1", genreData.hours.vals, C.v4);
+  sparkline("sp2", rates, C.pink);
+  sparkline("sp3", monthly, C.cy);
+  sparkline("sp4", [4.13, 4.05, 3.99, 3.96], C.amber);
+
+  const valueLabels = {   // writes the value on each bar
     id:"valueLabels",
     afterDatasetsDraw(chart){
-      const {ctx} = chart; ctx.save(); ctx.font = "12px sans-serif"; ctx.fillStyle = "#3C096C";
+      const {ctx} = chart; ctx.save(); ctx.font = '600 12px "Space Grotesk",sans-serif'; ctx.fillStyle = "#E9E1FF";
       chart.data.datasets.forEach((ds,di) => {
         if(ds.hideLabels) return;
         chart.getDatasetMeta(di).data.forEach((bar,i) => {
           const v = ds.data[i]; if(v == null) return;
           const horiz = chart.options.indexAxis === "y";
           ctx.textAlign = horiz ? "left" : "center";
-          ctx.fillText(v.toLocaleString(), horiz ? bar.x + 6 : bar.x, horiz ? bar.y + 4 : bar.y - 6);
+          ctx.fillText(v.toLocaleString(), horiz ? bar.x + 8 : bar.x, horiz ? bar.y + 4 : bar.y - 8);
         });
       });
       ctx.restore();
     }
   };
+  const noGridX = {grid:{display:false}, border:{display:false}};
+  const softY = {grid:{color:C.grid}, border:{display:false}, ticks:{padding:8}};
 
-  // 1. Genres
+  // 01 Genres — highlight the top genre, others muted
+  const topColor = (ctx, top) => {
+    const {chart, dataIndex} = ctx; if(!chart.chartArea) return C.muted;
+    return dataIndex === top ? vGrad(chart.ctx, chart.chartArea, C.v5, C.v2) : "#3A2D63";
+  };
+  let gTop = 3;
   const gChart = new Chart(document.getElementById("genreChart"), {
     type:"bar",
     data:{labels:genres, datasets:[{label:genreData.hours.label, data:genreData.hours.vals,
-          backgroundColor:genres.map((g,i)=> i===3 ? P.p700 : P.p400), borderRadius:6}]},
-    options:{maintainAspectRatio:false, plugins:{legend:{display:false}},
-             scales:{y:{beginAtZero:true, grace:"12%"}}},
+          backgroundColor:c=>topColor(c,gTop), borderRadius:8, borderSkipped:false, maxBarThickness:46}]},
+    options:{maintainAspectRatio:false, scales:{x:noGridX, y:{...softY, beginAtZero:true, grace:"14%"}}},
     plugins:[valueLabels]
   });
-  document.querySelectorAll("#genreTabs .tab").forEach(b => b.onclick = () => {
-    document.querySelectorAll("#genreTabs .tab").forEach(x=>x.classList.remove("on")); b.classList.add("on");
-    const d = genreData[b.dataset.k], top = d.vals.indexOf(Math.max(...d.vals));
+  segment("genreTabs", k => {
+    const d = genreData[k]; gTop = d.vals.indexOf(Math.max(...d.vals));
     gChart.data.datasets[0].data = d.vals; gChart.data.datasets[0].label = d.label;
-    gChart.data.datasets[0].backgroundColor = genres.map((g,i)=> i===top ? P.p700 : P.p400);
-    gChart.options.scales.y.max = b.dataset.k === "rating" ? 5 : undefined;
-    gChart.update();
+    gChart.options.scales.y.max = k === "rating" ? 5 : undefined; gChart.update();
   });
 
-  // 2. Reports count vs rate (sorted, horizontal)
-  function sortedBy(arr){ return games.map((g,i)=>({g,v:arr[i]})).sort((a,b)=>b.v-a.v); }
-  let s = sortedBy(reports);
+  // 02 Count vs rate — horizontal, sorted
+  const sortedBy = arr => games.map((g,i)=>({g,v:arr[i]})).sort((a,b)=>b.v-a.v);
+  let s = sortedBy(reports), isRate = false;
   const rChart = new Chart(document.getElementById("repChart"), {
     type:"bar",
-    data:{labels:s.map(o=>o.g), datasets:[{label:"Reports", data:s.map(o=>o.v), backgroundColor:P.p600, borderRadius:5}]},
-    options:{indexAxis:"y", maintainAspectRatio:false, plugins:{legend:{display:false}},
-             scales:{x:{beginAtZero:true, grace:"12%"}}},
+    data:{labels:s.map(o=>o.g), datasets:[{label:"Reports", data:s.map(o=>o.v), borderRadius:6, borderSkipped:false, maxBarThickness:22,
+      backgroundColor:c=>{ const {chart,dataIndex}=c; if(!chart.chartArea) return C.v3;
+        if(dataIndex===0) return hGrad(chart.ctx, chart.chartArea, isRate?C.pink:C.v5, isRate?"#B23A73":C.v2);
+        return isRate ? "#4A2A5E" : "#3A2D63"; }}]},
+    options:{indexAxis:"y", maintainAspectRatio:false,
+             scales:{x:{...softY, beginAtZero:true, grace:"14%"}, y:{grid:{display:false}, border:{display:false}, ticks:{color:"#D9CEF5"}}}},
     plugins:[valueLabels]
   });
-  document.querySelectorAll("#repTabs .tab").forEach(b => b.onclick = () => {
-    document.querySelectorAll("#repTabs .tab").forEach(x=>x.classList.remove("on")); b.classList.add("on");
-    const isRate = b.dataset.k === "rate"; s = sortedBy(isRate ? rates : reports);
+  segment("repTabs", k => {
+    isRate = k === "rate"; s = sortedBy(isRate ? rates : reports);
     rChart.data.labels = s.map(o=>o.g); rChart.data.datasets[0].data = s.map(o=>o.v);
-    rChart.data.datasets[0].label = isRate ? "Reports per 1,000 players" : "Reports";
-    rChart.data.datasets[0].backgroundColor = isRate ? P.p400 : P.p600;
-    rChart.update();
+    rChart.data.datasets[0].label = isRate ? "Reports per 1,000 players" : "Reports"; rChart.update();
   });
 
-  // 3. Monthly players: actual vs expected
+  // 03 Monthly — actual (area) vs expected (dashed), unusual peaks
   const labels = [], actual = [], expected = [], highPts = [];
-  for(let y = 0; y < 3; y++){
-    for(let m = 0; m < 12; m++){
-      const key = `${baseYear+y}-${String(m+1).padStart(2,"0")}`;
-      const exp = monthly[m] * Math.pow(1+growth, y);
-      const act = Math.round(exp * (1 + (boost[key] || 0)));
-      labels.push(`${monthNames[m]} ${baseYear+y}`); expected.push(Math.round(exp)); actual.push(act);
-      highPts.push((act-exp)/exp*100 > 15 ? act : null);
-    }
+  for(let y = 0; y < 3; y++) for(let m = 0; m < 12; m++){
+    const key = `${baseYear+y}-${String(m+1).padStart(2,"0")}`;
+    const exp = monthly[m] * Math.pow(1+growth, y), act = Math.round(exp * (1 + (boost[key] || 0)));
+    labels.push(`${monthNames[m]} ${String(baseYear+y).slice(2)}`); expected.push(Math.round(exp)); actual.push(act);
+    highPts.push((act-exp)/exp*100 > 15 ? act : null);
   }
   new Chart(document.getElementById("monthChart"), {
     type:"line",
     data:{labels, datasets:[
-      {label:"Actual players", data:actual, borderColor:P.p600, backgroundColor:P.p600, pointRadius:3, tension:.25},
-      {label:"Expected players", data:expected, borderColor:P.p400, borderDash:[6,5], pointRadius:0, tension:.25},
-      {label:"Above expected (>15%)", data:highPts, borderColor:"#D62828", backgroundColor:"#D62828", pointRadius:7, showLine:false}
+      {label:"Actual players", data:actual, borderColor:C.v4, borderWidth:2.5, pointRadius:0, pointHoverRadius:5, tension:.35, fill:true,
+       backgroundColor:c=>c.chart.chartArea ? vGrad(c.chart.ctx, c.chart.chartArea, "rgba(199,125,255,.35)", "rgba(199,125,255,0)") : "transparent"},
+      {label:"Expected players", data:expected, borderColor:C.cy, borderWidth:1.8, borderDash:[6,5], pointRadius:0, tension:.35},
+      {label:"Above expected (>15%)", data:highPts, borderColor:"#fff", backgroundColor:C.pink, pointRadius:7, pointHoverRadius:9, pointBorderWidth:2, showLine:false}
     ]},
     options:{maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
-             scales:{y:{beginAtZero:true}, x:{ticks:{maxRotation:0, autoSkip:true, maxTicksLimit:12}}}}
+             scales:{y:{...softY, beginAtZero:true, ticks:{callback:v=>v/1000+"k"}}, x:{...noGridX, ticks:{maxRotation:0, autoSkip:true, maxTicksLimit:12}}}}
   });
 
-  // 4. Small multiples with shared / free scale
-  const box = document.getElementById("multiples");
-  const minis = [];
+  // 04 Small multiples — shared / free scale
+  const box = document.getElementById("multiples"), minis = [];
   const maxAll = Math.max(...Object.values(regions).flat());
   Object.entries(regions).forEach(([name, vals]) => {
     const wrap = document.createElement("div"); wrap.className = "mini";
     const c = document.createElement("canvas"); wrap.appendChild(c); box.appendChild(wrap);
     minis.push(new Chart(c, {
       type:"line",
-      data:{labels:monthNames, datasets:[{data:vals, borderColor:P.p600, backgroundColor:P.p600, pointRadius:2, borderWidth:2}]},
-      options:{maintainAspectRatio:false, plugins:{legend:{display:false}, title:{display:true, text:name}},
-               scales:{y:{beginAtZero:true, max:maxAll, ticks:{maxTicksLimit:4}}, x:{ticks:{maxTicksLimit:4}}}}
+      data:{labels:monthNames, datasets:[{data:vals, borderColor:C.v4, borderWidth:2, pointRadius:0, tension:.35, fill:true,
+        backgroundColor:x=>x.chart.chartArea ? vGrad(x.chart.ctx, x.chart.chartArea, "rgba(157,78,221,.4)", "rgba(157,78,221,0)") : "transparent"}]},
+      options:{maintainAspectRatio:false, plugins:{title:{display:true, text:name, color:"#F2ECFF", font:{weight:"600", size:13}, padding:{bottom:4}}},
+               scales:{y:{beginAtZero:true, max:maxAll, grid:{color:C.grid}, border:{display:false}, ticks:{maxTicksLimit:4, font:{size:10}, callback:v=>v/1000+"k"}},
+                       x:{grid:{display:false}, border:{display:false}, ticks:{maxTicksLimit:4, font:{size:10}}}}}
     }));
   });
-  document.querySelectorAll("#scaleTabs .tab").forEach(b => b.onclick = () => {
-    document.querySelectorAll("#scaleTabs .tab").forEach(x=>x.classList.remove("on")); b.classList.add("on");
-    minis.forEach(ch => { ch.options.scales.y.max = b.dataset.k === "shared" ? maxAll : undefined; ch.update(); });
-  });
+  segment("scaleTabs", k => minis.forEach(ch => { ch.options.scales.y.max = k === "shared" ? maxAll : undefined; ch.update(); }));
 
-  // 5. Satisfaction reversal (Overall = weighted by number of players)
+  // 05 Satisfaction reversal — Overall weighted by number of players
   new Chart(document.getElementById("satChart"), {
     type:"bar",
     data:{labels:[...satRegions, "Overall"], datasets:[
-      {label:"2024", data:[...s24, +wavg(s24,n24).toFixed(2)], backgroundColor:P.p400, borderRadius:5},
-      {label:"2025", data:[...s25, +wavg(s25,n25).toFixed(2)], backgroundColor:P.p700, borderRadius:5}
+      {label:"2024", data:[...s24, +wavg(s24,n24).toFixed(2)], backgroundColor:"#5B4A8B", borderRadius:6, maxBarThickness:30},
+      {label:"2025", data:[...s25, +wavg(s25,n25).toFixed(2)], borderRadius:6, maxBarThickness:30,
+       backgroundColor:c=>c.dataIndex===4 ? C.pink : (c.chart.chartArea ? vGrad(c.chart.ctx, c.chart.chartArea, C.v5, C.v2) : C.v4)}
     ]},
-    options:{maintainAspectRatio:false, scales:{y:{beginAtZero:true, max:5.4}}},
+    options:{maintainAspectRatio:false, scales:{x:{...noGridX, ticks:{color:c=>c.index===4?"#FF8FB3":C.mut, font:{weight:"600"}}}, y:{...softY, beginAtZero:true, max:5.4}}},
     plugins:[valueLabels]
   });
 
-  // 6. Publication rule
+  // 06 Publication rule — withheld region drawn as a dashed placeholder
   const ok = pubReports.map((r,i) => r >= 10 && pubPlayers[i] >= 1000);
   const pubRates = pubReports.map((r,i) => ok[i] ? +(r/pubPlayers[i]*1000).toFixed(1) : null);
+  const withheld = {
+    id:"withheld",
+    afterDatasetsDraw(chart){
+      const {ctx, chartArea, scales:{x}} = chart; ctx.save();
+      ok.forEach((good,i) => { if(good) return;
+        const cx = x.getPixelForValue(i), w = Math.min(46, x.width/pubRegions.length*.55), h = chartArea.height*.5;
+        ctx.setLineDash([5,4]); ctx.strokeStyle = C.amber; ctx.lineWidth = 1.5;
+        ctx.strokeRect(cx-w/2, chartArea.bottom-h, w, h);
+        ctx.setLineDash([]); ctx.fillStyle = C.amber; ctx.textAlign = "center"; ctx.font = '700 11px "Space Grotesk",sans-serif';
+        ctx.fillText("WITHHELD", cx, chartArea.bottom-h-8);
+        ctx.fillStyle = "rgba(255,194,75,.75)"; ctx.font = '500 10px "Space Grotesk",sans-serif';
+        ctx.fillText(`n=${pubPlayers[i]}`, cx, chartArea.bottom-h/2);
+      });
+      ctx.restore();
+    }
+  };
   new Chart(document.getElementById("pubChart"), {
     type:"bar",
-    data:{labels:pubRegions.map((r,i)=> ok[i] ? r : r + " (Withheld)"),
-          datasets:[{label:"Published rate per 1,000", data:pubRates, backgroundColor:P.p600, borderRadius:5}]},
-    options:{maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, grace:"12%"}}},
-    plugins:[valueLabels]
+    data:{labels:pubRegions, datasets:[{label:"Published rate per 1,000", data:pubRates, borderRadius:8, maxBarThickness:46,
+      backgroundColor:c=>c.chart.chartArea ? vGrad(c.chart.ctx, c.chart.chartArea, C.v5, C.v2) : C.v4}]},
+    options:{maintainAspectRatio:false, scales:{x:noGridX, y:{...softY, beginAtZero:true, max:22}}},
+    plugins:[valueLabels, withheld]
   });
-}
 
+  // highlight the current chapter in the side menu
+  const links = [...document.querySelectorAll("#nav a")];
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#"+e.target.id)); } }), {rootMargin:"-40% 0px -55% 0px"});
+  document.querySelectorAll(".card[id]").forEach(c => io.observe(c));
+}
+function segment(id, fn){
+  const btns = document.querySelectorAll(`#${id} button`);
+  btns.forEach(b => b.onclick = () => { btns.forEach(x=>x.classList.remove("on")); b.classList.add("on"); fn(b.dataset.k); });
+}
 
 /* ================= Floating mini game: Data Catcher ================= */
 (function(){
-  const win=document.getElementById("gameWin"), fab=document.getElementById("fab"), cv=document.getElementById("gameCv"), ctx=cv.getContext("2d");
-  const $s=document.getElementById("gwScore"), $l=document.getElementById("gwLives"), $b=document.getElementById("gwBest");
+  const win=document.getElementById("gameWin"), cv=document.getElementById("gameCv"), ctx=cv.getContext("2d");
+  const $s=document.getElementById("gwScore"), $b=document.getElementById("gwBest"), lifeEls=[...document.querySelectorAll("#gwLives i")];
   const W=cv.width, H=cv.height;
   let best=0; try{best=+localStorage.getItem("dc_best")||0;}catch(e){} $b.textContent=best;
-  const GOOD=[["🎮",10],["⭐",15],["💎",25],["🏆",40]], BAD="🐞";
-  let st, px, items, parts, score, lives, t, speed, raf, keys={}, last;
+  // good items = data points (different values), bad item = bug
+  const GOOD=[{c:"#C77DFF",v:10,r:7},{c:"#4CC9F0",v:15,r:8},{c:"#E0AAFF",v:25,r:9},{c:"#FFC24B",v:40,r:10}];
+  let st="start", px=W/2, items=[], parts=[], score=0, lives=3, t=0, speed=1.6, raf=null, keys={}, last=0;
 
   function reset(){ px=W/2; items=[]; parts=[]; score=0; lives=3; t=0; speed=1.6; st="play"; hud(); }
-  function hud(){ $s.textContent=score; $l.textContent="💜".repeat(lives)+"🤍".repeat(3-lives); }
+  function hud(){ $s.textContent=score; lifeEls.forEach((el,i)=>el.classList.toggle("off", i>=lives)); }
   function spawn(){
-    const bad=Math.random()<Math.min(.18+t/6000,.4);
-    const g=GOOD[Math.random()<.6?0:Math.random()<.6?1:Math.random()<.7?2:3];
-    items.push({x:20+Math.random()*(W-40), y:-20, e:bad?BAD:g[0], v:bad?0:g[1], bad, sp:speed*(.8+Math.random()*.6), w:Math.random()*6});
+    const bad=Math.random()<Math.min(.2+t/6000,.4), r=Math.random();
+    const g=GOOD[r<.5?0:r<.78?1:r<.93?2:3];
+    items.push({x:20+Math.random()*(W-40), y:-16, bad, g, sp:speed*(.8+Math.random()*.6), a:Math.random()*6});
   }
-  function burst(x,y,col){ for(let i=0;i<10;i++) parts.push({x,y,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4-1,l:30,col}); }
+  function burst(x,y,col){ for(let i=0;i<12;i++) parts.push({x,y,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4-1,l:30,col}); }
   function bg(){
-    const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#10002B"); g.addColorStop(1,"#3C096C");
+    ctx.fillStyle="#0E0920"; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle="rgba(199,125,255,.07)"; ctx.lineWidth=1;
+    const off=(t*.6)%30;
+    for(let y=-30+off;y<H;y+=30){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+    for(let x=0;x<W;x+=30){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+    const g=ctx.createRadialGradient(W/2,H,10,W/2,H,H); g.addColorStop(0,"rgba(123,44,191,.35)"); g.addColorStop(1,"rgba(123,44,191,0)");
     ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-    ctx.fillStyle="rgba(255,255,255,.35)";
-    for(let i=0;i<30;i++){ const x=(i*97)%W, y=((i*53)+t*.3*(1+i%3))%H; ctx.fillRect(x,y,1.5,1.5); }
   }
-  function txt(s,y,size,col){ ctx.fillStyle=col||"#fff"; ctx.font=`800 ${size}px Tajawal,sans-serif`; ctx.textAlign="center"; ctx.fillText(s,W/2,y); }
+  function diamond(x,y,r,col){
+    ctx.save(); ctx.translate(x,y); ctx.shadowColor=col; ctx.shadowBlur=14; ctx.fillStyle=col;
+    ctx.beginPath(); ctx.moveTo(0,-r); ctx.lineTo(r,0); ctx.lineTo(0,r); ctx.lineTo(-r,0); ctx.closePath(); ctx.fill();
+    ctx.shadowBlur=0; ctx.fillStyle="rgba(255,255,255,.55)"; ctx.beginPath(); ctx.moveTo(0,-r); ctx.lineTo(r*.45,-r*.1); ctx.lineTo(0,0); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  function bug(x,y,a){
+    ctx.save(); ctx.translate(x,y); ctx.rotate(Math.sin(a)*.3);
+    ctx.strokeStyle="#FF5D8F"; ctx.lineWidth=1.6; ctx.shadowColor="#FF5D8F"; ctx.shadowBlur=10;
+    for(const s of [-1,1]) for(const k of [-4,0,4]){ ctx.beginPath(); ctx.moveTo(0,k); ctx.lineTo(s*11,k+(k?k/2:0)); ctx.stroke(); }
+    ctx.fillStyle="#FF5D8F"; ctx.beginPath(); ctx.ellipse(0,0,6,8,0,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur=0; ctx.fillStyle="#0E0920"; ctx.fillRect(-.6,-7,1.2,14);
+    ctx.restore();
+  }
+  function label(s,y,size,col,w){ ctx.fillStyle=col||"#F2ECFF"; ctx.font=`${w||800} ${size}px Tajawal,sans-serif`; ctx.textAlign="center"; ctx.fillText(s,W/2,y); }
   function loop(now){
     raf=requestAnimationFrame(loop);
-    const dt=Math.min((now-(last||now))/16.7,3); last=now;
+    const dt=Math.min((now-(last||now))/16.7,3); last=now; t+=st==="play"?dt:dt*.5;
     bg();
     if(st!=="play"){
-      txt(st==="start"?"🕹️":"💥",H/2-60,48);
-      txt(st==="start"?"صيّاد البيانات":"انتهت اللعبة!",H/2-10,22);
-      if(st==="over") txt("⭐ "+score+(score>=best&&score>0?"  رقم قياسي!":""),H/2+22,18,"#FFD166");
-      txt("اجمعي 🎮⭐💎🏆 وتجنّبي 🐞",H/2+(st==="over"?52:24),13,"#E0D2F5");
-      txt("اضغطي للبدء",H/2+(st==="over"?84:60),15,"#FFD166");
+      diamond(W/2-34,H/2-70,12,"#C77DFF"); diamond(W/2,H/2-78,15,"#4CC9F0"); diamond(W/2+34,H/2-70,12,"#FFC24B");
+      label(st==="start"?"صيّاد البيانات":"انتهت الجولة",H/2-20,22);
+      if(st==="over") label(score+" نقطة"+(score>0&&score>=best?" · رقم قياسي":""),H/2+10,16,"#FFC24B",700);
+      label("اجمع نقاط البيانات وتجنّب البق",H/2+(st==="over"?40:14),13,"#A99DC6",500);
+      ctx.fillStyle="rgba(157,78,221,.25)"; ctx.strokeStyle="#C77DFF"; ctx.lineWidth=1.2;
+      const by=H/2+(st==="over"?62:38); ctx.beginPath(); ctx.roundRect(W/2-62,by,124,34,10); ctx.fill(); ctx.stroke();
+      label(st==="start"?"اضغط للبدء":"العب مجدداً",by+22,14,"#F2ECFF",700);
       return;
     }
-    t+=dt; speed=1.6+t/900;
-    if(Math.random()<(.025+t/40000)*dt) spawn();
+    speed=1.6+t/900;
+    if(Math.random()<(.028+t/40000)*dt) spawn();
     if(keys.ArrowLeft) px-=6*dt; if(keys.ArrowRight) px+=6*dt;
-    px=Math.max(28,Math.min(W-28,px));
-    // player
-    ctx.fillStyle="#C77DFF"; ctx.beginPath(); ctx.roundRect(px-30,H-28,60,14,7); ctx.fill();
-    ctx.shadowColor="#C77DFF"; ctx.shadowBlur=14; ctx.fillStyle="#E0AAFF"; ctx.fillRect(px-24,H-26,48,3); ctx.shadowBlur=0;
-    ctx.font="22px sans-serif"; ctx.textAlign="center"; ctx.fillText("🕹️",px,H-32);
-    // items
-    ctx.font="24px sans-serif";
+    px=Math.max(32,Math.min(W-32,px));
+    // collector bar
+    ctx.save(); ctx.shadowColor="#C77DFF"; ctx.shadowBlur=18;
+    const pg=ctx.createLinearGradient(px-34,0,px+34,0); pg.addColorStop(0,"#7B2CBF"); pg.addColorStop(.5,"#E0AAFF"); pg.addColorStop(1,"#4CC9F0");
+    ctx.fillStyle=pg; ctx.beginPath(); ctx.roundRect(px-34,H-24,68,8,4); ctx.fill(); ctx.restore();
+    ctx.fillStyle="rgba(224,170,255,.12)"; ctx.beginPath(); ctx.moveTo(px-34,H-24); ctx.lineTo(px-22,H-60); ctx.lineTo(px+22,H-60); ctx.lineTo(px+34,H-24); ctx.fill();
+    // falling items
     for(let i=items.length-1;i>=0;i--){
-      const it=items[i]; it.y+=it.sp*dt; it.w+=.05*dt;
-      ctx.fillText(it.e, it.x+Math.sin(it.w)*6, it.y);
-      if(it.y>H-40 && it.y<H-10 && Math.abs(it.x-px)<36){
+      const it=items[i]; it.y+=it.sp*dt; it.a+=.06*dt;
+      const x=it.x+Math.sin(it.a)*5;
+      it.bad ? bug(x,it.y,it.a) : diamond(x,it.y,it.g.r,it.g.c);
+      if(it.y>H-34 && it.y<H-12 && Math.abs(x-px)<38){
         items.splice(i,1);
-        if(it.bad){ lives--; burst(it.x,H-30,"#E5383B"); win.animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:250}); if(lives<=0) over(); }
-        else { score+=it.v; burst(it.x,H-30,"#FFD166"); }
+        if(it.bad){ lives--; burst(x,H-26,"#FF5D8F"); win.animate([{transform:"translateX(-5px)"},{transform:"translateX(5px)"},{transform:"none"}],{duration:240});
+          if(lives<=0) over(); }
+        else { score+=it.g.v; burst(x,H-26,it.g.c); parts.push({x,y:H-50,vx:0,vy:-1.2,l:40,txt:"+"+it.g.v,col:it.g.c}); }
         hud();
       } else if(it.y>H+20) items.splice(i,1);
     }
-    for(let i=parts.length-1;i>=0;i--){ const p=parts[i]; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=.15*dt; p.l-=dt;
-      ctx.globalAlpha=Math.max(p.l/30,0); ctx.fillStyle=p.col; ctx.fillRect(p.x,p.y,4,4); ctx.globalAlpha=1; if(p.l<=0) parts.splice(i,1); }
+    for(let i=parts.length-1;i>=0;i--){ const p=parts[i]; p.x+=p.vx*dt; p.y+=p.vy*dt; if(!p.txt) p.vy+=.15*dt; p.l-=dt;
+      ctx.globalAlpha=Math.max(p.l/(p.txt?40:30),0); ctx.fillStyle=p.col;
+      if(p.txt){ ctx.font='700 13px "Space Grotesk",sans-serif'; ctx.textAlign="center"; ctx.fillText(p.txt,p.x,p.y); } else ctx.fillRect(p.x,p.y,3,3);
+      ctx.globalAlpha=1; if(p.l<=0) parts.splice(i,1); }
   }
   function over(){ st="over"; if(score>best){ best=score; try{localStorage.setItem("dc_best",best);}catch(e){} $b.textContent=best; } }
   function move(e){ const r=cv.getBoundingClientRect(); px=(e.clientX-r.left)/r.width*W; }
   cv.addEventListener("pointermove", e=>{ if(st==="play") move(e); });
   cv.addEventListener("pointerdown", e=>{ if(st!=="play") reset(); move(e); });
-  addEventListener("keydown", e=>{ if(win.hidden) return; if(e.key in {ArrowLeft:1,ArrowRight:1}){ keys[e.key]=1; e.preventDefault(); } });
+  addEventListener("keydown", e=>{ if(win.hidden) return; if(e.key==="ArrowLeft"||e.key==="ArrowRight"){ keys[e.key]=1; e.preventDefault(); } });
   addEventListener("keyup", e=>{ keys[e.key]=0; });
 
-  function open(){ win.hidden=false; fab.hidden=true; win.classList.remove("min"); if(!raf){ st="start"; last=0; raf=requestAnimationFrame(loop);} }
-  function close(){ win.hidden=true; fab.hidden=false; cancelAnimationFrame(raf); raf=null; }
+  function open(){ win.hidden=false; win.classList.remove("min"); if(!raf){ last=0; raf=requestAnimationFrame(loop);} }
+  function close(){ win.hidden=true; cancelAnimationFrame(raf); raf=null; if(st==="play") st="start"; }
   document.getElementById("gwClose").onclick=close;
   document.getElementById("gwMin").onclick=()=>win.classList.toggle("min");
-  fab.onclick=open;
   document.getElementById("goPlay").onclick=open;
   // drag the window by its title bar
   const head=document.getElementById("gwHead"); let drag=null;
-  head.addEventListener("pointerdown", e=>{ if(e.target.tagName==="BUTTON") return; const r=win.getBoundingClientRect();
+  head.addEventListener("pointerdown", e=>{ if(e.target.closest("button")) return; const r=win.getBoundingClientRect();
     drag={dx:e.clientX-r.left, dy:e.clientY-r.top}; head.setPointerCapture(e.pointerId); });
   head.addEventListener("pointermove", e=>{ if(!drag) return;
     win.style.left=Math.max(0,Math.min(innerWidth-win.offsetWidth,e.clientX-drag.dx))+"px";
-    win.style.top=Math.max(0,Math.min(innerHeight-40,e.clientY-drag.dy))+"px"; win.style.bottom="auto"; });
+    win.style.top=Math.max(0,Math.min(innerHeight-44,e.clientY-drag.dy))+"px"; win.style.bottom="auto"; });
   head.addEventListener("pointerup", ()=>drag=null);
-  window.openGameOnLogin=()=>setTimeout(open,900);
+  window.openGameOnLogin=()=>setTimeout(open,1200);
+  window.closeGame=close;
 })();
 </script>
 </body>
