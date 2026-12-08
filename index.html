@@ -245,6 +245,10 @@
   .welcome .err{color:#C2185B!important;text-shadow:none!important}
   .w-info{background:var(--lav2)!important;color:var(--ink)!important;border:2px solid var(--ink)}
   .w-info code{color:var(--v1)!important}
+  .w-info{min-width:300px;text-align:right;padding:10px 14px!important}
+  .wi-t{font-weight:700;margin-bottom:6px}
+  .wi-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:4px 0;border-top:1px dashed var(--lav)}
+  .wi-row code{font-family:var(--px);font-size:16px;background:#fff;border:2px solid var(--ink);border-radius:5px;padding:1px 10px}
   .w-stats span{color:var(--ink)!important;border:2px solid var(--lav)!important;background:#fff}
   .w-stats b{color:var(--v2)!important}
   .px-btn{border:2px solid var(--ink)!important;box-shadow:4px 4px 0 var(--ink)!important;border-radius:6px!important;background:var(--v4);color:#fff}
@@ -255,7 +259,7 @@
           padding:6px 12px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
   .bubble::after{content:"";position:absolute;width:10px;height:10px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);
           bottom:-7px;left:22px;transform:rotate(45deg)}
-  .b1{top:-30px;right:-40px;transform:rotate(4deg);animation:bob 2.4s steps(2) infinite}
+  .b1{top:-52px;right:-50px;transform:rotate(4deg);animation:bob 2.4s steps(2) infinite}
   @keyframes bob{50%{translate:0 -4px}}
   .welcome .sp1{position:absolute;top:58px;right:-26px}.welcome .sp2{position:absolute;bottom:40px;left:-22px}
 
@@ -358,7 +362,11 @@
       </div>
       <div class="err" id="err"></div>
     </form>
-    <div class="w-info" id="wInfo">حساب العرض: <code>player</code> / <code>2026</code></div>
+    <div class="w-info" id="wInfo">
+      <div class="wi-t">للدخول اكتب هذي البيانات:</div>
+      <div class="wi-row"><span>اسم المستخدم (Username)</span><code>player</code></div>
+      <div class="wi-row"><span>كلمة المرور (Password)</span><code>2026</code></div>
+    </div>
     <div class="w-stats">
       <span><b>9</b> ألعاب</span><span><b>5</b> مناطق</span><span><b>36</b> شهراً</span><span><b>34</b> خطوة تحليل</span>
     </div>
@@ -595,7 +603,7 @@
   });
   const info=document.getElementById("wInfo");
   document.getElementById("hintBtn").onclick=()=>{ info.animate([{transform:"scale(1)"},{transform:"scale(1.08)"},{transform:"scale(1)"}],{duration:300}); };
-  document.getElementById("aboutBtn").onclick=()=>{ info.innerHTML="مشروع سرد القصص بالبيانات · بيانات افتراضية للتدريب · حساب العرض: <code>player</code> / <code>2026</code>"; };
+  document.getElementById("aboutBtn").onclick=()=>{ const t=info.querySelector(".wi-t"); t.textContent="مشروع سرد القصص بالبيانات · بيانات افتراضية للتدريب · للدخول اكتب:"; };
 })();
 
 /* ---------- Login (demo only, no real accounts) ---------- */
