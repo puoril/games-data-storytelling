@@ -9,15 +9,15 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   :root{
-    --bg:#0B0816; --bg2:#100A20; --panel:#160F2C; --panel2:#1D1439; --line:rgba(199,125,255,.13); --line2:rgba(199,125,255,.28);
-    --txt:#F2ECFF; --mut:#A99DC6; --dim:#6F6492;
+    --bg:#F7F3FF; --bg2:#FBF9FF; --panel:#FFFFFF; --panel2:#F3ECFF; --line:#ECE3FA; --line2:#D9C8F5;
+    --txt:#1E1433; --mut:#6B5E86; --dim:#A397BE;
     --v1:#5A189A; --v2:#7B2CBF; --v3:#9D4EDD; --v4:#C77DFF; --v5:#E0AAFF;
-    --cy:#4CC9F0; --pink:#FF5D8F; --amber:#FFC24B;
+    --cy:#2BB5E8; --pink:#F2557F; --amber:#FFB020;
     --num:"Space Grotesk","Tajawal",sans-serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
-  body{font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;background:radial-gradient(900px 500px at 100% 0%,rgba(199,125,255,.18),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(43,181,232,.10),transparent 60%),var(--bg);background-attachment:fixed;color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
   button{font-family:inherit;cursor:pointer}
   .num{font-family:var(--num);letter-spacing:-.01em}
   svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -25,10 +25,10 @@
 
   /* ================= Login ================= */
   #login{min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr;position:relative;overflow:hidden;
-         background:radial-gradient(900px 500px at 80% 10%,rgba(123,44,191,.35),transparent 60%),
-                    radial-gradient(700px 500px at 10% 90%,rgba(76,201,240,.12),transparent 60%),var(--bg)}
+         background:radial-gradient(700px 500px at 85% 15%,rgba(199,125,255,.45),transparent 60%),radial-gradient(600px 420px at 55% 95%,rgba(242,85,127,.18),transparent 60%),
+                    radial-gradient(700px 500px at 5% 80%,rgba(43,181,232,.22),transparent 60%),#FBF8FF}
   .floor{position:absolute;inset:auto -20% -10% -20%;height:55%;pointer-events:none;
-         background-image:linear-gradient(rgba(199,125,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(199,125,255,.22) 1px,transparent 1px);
+         background-image:linear-gradient(rgba(123,44,191,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(123,44,191,.16) 1px,transparent 1px);
          background-size:60px 60px;transform:perspective(500px) rotateX(62deg);transform-origin:bottom;
          mask-image:linear-gradient(to top,#000 10%,transparent 85%);-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);
          animation:floor 6s linear infinite}
@@ -38,19 +38,19 @@
   .logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
         background:linear-gradient(135deg,var(--v2),var(--v4));box-shadow:0 0 24px rgba(157,78,221,.55)}
   .logo svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8}
-  .brand b{font-family:var(--num);font-size:15px;letter-spacing:.14em;color:var(--v5)}
+  .brand b{font-family:var(--num);font-size:15px;letter-spacing:.14em;color:var(--v2)}
   .brand small{display:block;color:var(--mut);font-size:12px;letter-spacing:0}
   .hero h1{margin:0;font-size:clamp(34px,4.2vw,56px);line-height:1.15;font-weight:800;max-width:620px}
-  .hero h1 span{background:linear-gradient(90deg,var(--v5),var(--v3) 55%,var(--cy));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero h1 span{background:linear-gradient(90deg,var(--v2),#C2369E 50%,var(--cy));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   .hero p{margin:0;color:var(--mut);font-size:17px;max-width:520px}
   .hero-stats{display:flex;gap:14px;flex-wrap:wrap}
-  .hs{border:1px solid var(--line);background:rgba(22,15,44,.6);backdrop-filter:blur(8px);border-radius:14px;padding:12px 18px;min-width:120px}
+  .hs{border:1px solid var(--line2);background:rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(90,24,154,.08);backdrop-filter:blur(8px);border-radius:14px;padding:12px 18px;min-width:120px}
   .hs .num{font-size:26px;font-weight:700;color:var(--txt)}
   .hs div:last-child{font-size:12px;color:var(--mut)}
   .login-side{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;padding:32px}
   .login-card{width:100%;max-width:380px;border-radius:22px;padding:34px 30px;position:relative;
-              background:linear-gradient(180deg,rgba(29,20,57,.92),rgba(22,15,44,.92));border:1px solid var(--line2);
-              box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.02) inset}
+              background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border:1px solid var(--line2);
+              box-shadow:0 30px 70px rgba(90,24,154,.18)}
   .login-card::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;pointer-events:none;
               background:linear-gradient(140deg,var(--v4),transparent 40%,transparent 60%,var(--cy));
               -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.6}
@@ -58,7 +58,7 @@
   .login-card .sub{margin:0 0 22px;color:var(--mut);font-size:14px}
   .field{position:relative;margin-bottom:14px}
   .field label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
-  .field input{width:100%;padding:12px 42px 12px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(11,8,22,.7);
+  .field input{width:100%;padding:12px 42px 12px 14px;border-radius:12px;border:1px solid var(--line2);background:#FBF9FF;
                color:var(--txt);font-size:15px;font-family:inherit;transition:border-color .2s,box-shadow .2s}
   .field input:focus{outline:0;border-color:var(--v4);box-shadow:0 0 0 4px rgba(157,78,221,.18)}
   .field svg{position:absolute;right:14px;bottom:13px;color:var(--dim)}
@@ -68,28 +68,30 @@
   .err{color:var(--pink);font-size:13px;min-height:20px;margin-top:8px}
   .demo-hint{margin-top:14px;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut);
              border:1px dashed var(--line2);border-radius:12px;padding:10px 12px}
-  .demo-hint code{font-family:var(--num);color:var(--v5);background:rgba(157,78,221,.15);padding:1px 7px;border-radius:6px}
+  .demo-hint code{font-family:var(--num);color:var(--v1);background:rgba(157,78,221,.12);padding:1px 7px;border-radius:6px}
   .login-foot{position:absolute;bottom:18px;inset-inline:0;text-align:center;color:var(--dim);font-size:12px;z-index:1}
 
   /* ================= Dashboard shell ================= */
   #dash{display:none;min-height:100vh;grid-template-columns:250px 1fr}
   #dash.on{display:grid}
-  aside{position:sticky;top:0;height:100vh;background:var(--bg2);border-left:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:22px}
-  aside .brand b{font-size:12px;letter-spacing:.1em;white-space:nowrap}
-  .nav-title{font-size:11px;color:var(--dim);letter-spacing:.12em;margin:0 10px 6px;font-family:var(--num)}
-  .nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--mut);text-decoration:none;font-size:14px;transition:background .15s,color .15s}
-  .nav a .n{font-family:var(--num);font-size:11px;color:var(--dim);margin-inline-start:auto}
-  .nav a:hover,.nav a.on{background:rgba(157,78,221,.12);color:var(--txt)}
-  .nav a.on{box-shadow:inset -3px 0 0 var(--v4)}
-  .play-btn{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line2);color:var(--txt);font-weight:700;font-size:14px;
-            background:linear-gradient(135deg,rgba(123,44,191,.35),rgba(76,201,240,.12))}
-  .play-btn:hover{border-color:var(--v4)}
+  aside{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,#5A189A,#7B2CBF 60%,#9D4EDD);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:22px}
+  aside .brand small{color:rgba(255,255,255,.7)}
+  aside .logo{background:#fff}aside .logo svg{stroke:var(--v2)}
+  aside .brand b{color:#fff;font-size:12px;letter-spacing:.1em;white-space:nowrap}
+  .nav-title{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.12em;margin:0 10px 6px;font-family:var(--num)}
+  .nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:rgba(255,255,255,.78);text-decoration:none;font-size:14px;transition:background .15s,color .15s}
+  .nav a .n{font-family:var(--num);font-size:11px;color:rgba(255,255,255,.5);margin-inline-start:auto}
+  .nav a:hover,.nav a.on{background:rgba(255,255,255,.16);color:#fff}
+  .nav a.on{box-shadow:inset -3px 0 0 #fff}
+  .play-btn{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border-radius:12px;border:0;color:var(--v1);font-weight:800;font-size:14px;
+            background:#fff;box-shadow:0 10px 24px rgba(36,0,70,.25);transition:transform .15s}
+  .play-btn:hover{transform:translateY(-2px)}
   .play-btn small{display:block;font-weight:500;color:var(--mut);font-size:11px}
-  .user{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-  .avatar{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--num);font-weight:700;background:linear-gradient(135deg,var(--v2),var(--cy))}
-  .user div{font-size:13px;line-height:1.3}.user small{color:var(--mut)}
-  .user button{margin-inline-start:auto;background:none;border:0;color:var(--mut);padding:6px;border-radius:8px}
-  .user button:hover{color:var(--pink);background:rgba(255,93,143,.1)}
+  .user{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
+  .avatar{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--num);font-weight:700;color:var(--v1);background:#fff}
+  .user div{font-size:13px;line-height:1.3}.user small{color:rgba(255,255,255,.7)}
+  .user button{margin-inline-start:auto;background:none;border:0;color:rgba(255,255,255,.8);padding:6px;border-radius:8px}
+  .user button:hover{color:#fff;background:rgba(255,255,255,.18)}
 
   main{padding:26px 30px 50px;min-width:0}
   .topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -100,67 +102,70 @@
   .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
 
   /* story banner */
-  .story{position:relative;overflow:hidden;border-radius:20px;padding:26px 28px;margin-bottom:18px;border:1px solid var(--line2);
-         background:radial-gradient(500px 220px at 90% 0%,rgba(157,78,221,.45),transparent 70%),
-                    radial-gradient(400px 220px at 0% 100%,rgba(76,201,240,.16),transparent 70%),linear-gradient(135deg,#1E1240,#140D2A)}
+  .story{position:relative;overflow:hidden;border-radius:20px;padding:26px 28px;margin-bottom:18px;color:#fff;box-shadow:0 18px 40px rgba(123,44,191,.28);
+         background:radial-gradient(500px 240px at 0% 100%,rgba(43,181,232,.55),transparent 70%),
+                    radial-gradient(420px 240px at 45% 120%,rgba(242,85,127,.5),transparent 70%),linear-gradient(120deg,#7B2CBF,#5A189A)}
   .story::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-         background-image:radial-gradient(rgba(224,170,255,.25) 1px,transparent 1px);background-size:18px 18px;
+         background-image:radial-gradient(rgba(255,255,255,.28) 1px,transparent 1px);background-size:18px 18px;
          mask-image:linear-gradient(90deg,transparent,#000);-webkit-mask-image:linear-gradient(90deg,transparent,#000)}
-  .story .tag{font-size:12px;color:var(--v5);letter-spacing:.12em;font-family:var(--num)}
+  .story .tag{font-size:12px;color:rgba(255,255,255,.75);letter-spacing:.12em;font-family:var(--num)}
   .story h2{margin:6px 0 6px;font-size:clamp(20px,2.3vw,28px);font-weight:800;max-width:780px;position:relative;z-index:1}
-  .story h2 em{font-style:normal;color:var(--v4)}
-  .story h2 em.c{color:var(--cy)} .story h2 em.p{color:var(--pink)}
-  .story p{margin:0;color:var(--mut);max-width:700px;position:relative;z-index:1}
+  .story h2 em{font-style:normal;color:#fff;background:rgba(255,255,255,.18);padding:0 8px;border-radius:8px}
+  .story h2 em.c{background:rgba(43,181,232,.45)} .story h2 em.p{background:rgba(242,85,127,.5)}
+  .story p{margin:0;color:rgba(255,255,255,.82);max-width:700px;position:relative;z-index:1}
 
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
-  .kpi:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .kpi{background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgba(90,24,154,.06);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+  .kpi:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:0 14px 30px rgba(90,24,154,.12)}
   .kpi-top{display:flex;align-items:center;justify-content:space-between;color:var(--mut);font-size:13px}
-  .kpi-ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(157,78,221,.14);color:var(--v4)}
+  .kpi-ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--v2),var(--v4))}
+  .kpi:nth-child(2) .kpi-ico{background:linear-gradient(135deg,#E0457B,#FF8AAE)}
+  .kpi:nth-child(3) .kpi-ico{background:linear-gradient(135deg,#1E9FD6,#6FD6FF)}
+  .kpi:nth-child(4) .kpi-ico{background:linear-gradient(135deg,#F59E0B,#FFD166)}
   .kpi .val{font-size:30px;font-weight:700;margin:8px 0 0;line-height:1.1}
   .kpi .sm{font-size:12px;color:var(--mut)}
   .kpi .delta{font-family:var(--num);font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;margin-inline-start:6px}
-  .up{color:#5BE7A9;background:rgba(91,231,169,.12)} .dn{color:var(--pink);background:rgba(255,93,143,.12)}
+  .up{color:#0E9F6E;background:rgba(14,159,110,.12)} .dn{color:var(--pink);background:rgba(255,93,143,.12)}
   .spark{position:absolute;left:0;bottom:0;width:38%;height:38px;opacity:.55;pointer-events:none}
   .kpi .sm,.kpi .val{position:relative;z-index:1}
 
   /* chapters */
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;min-width:0;display:flex;flex-direction:column;scroll-margin-top:20px}
+  .card{background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 22px rgba(90,24,154,.06);border-radius:18px;padding:20px 20px 16px;min-width:0;display:flex;flex-direction:column;scroll-margin-top:20px}
   .card.full{grid-column:1/-1}
   .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-  .ch{font-family:var(--num);font-size:12px;color:var(--v4);letter-spacing:.1em}
+  .ch{font-family:var(--num);font-size:12px;color:var(--v2);letter-spacing:.1em}
   .card h3{margin:2px 0 2px;font-size:18px;font-weight:800}
   .card .q{margin:0;color:var(--mut);font-size:13px}
-  .seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--bg2);border:1px solid var(--line)}
+  .seg{display:inline-flex;padding:3px;border-radius:11px;background:#F3ECFF;border:1px solid var(--line)}
   .seg button{border:0;background:none;color:var(--mut);font-size:13px;padding:6px 12px;border-radius:8px;transition:all .15s}
   .seg button.on{background:linear-gradient(90deg,var(--v2),var(--v3));color:#fff;box-shadow:0 4px 14px rgba(123,44,191,.4)}
   .chart-box{position:relative;height:290px;min-width:0}
   .multiples{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-  .mini{position:relative;height:170px;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px}
+  .mini{position:relative;height:170px;min-width:0;background:#FBF9FF;border:1px solid var(--line);border-radius:12px;padding:6px}
   .insight{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:12px;font-size:14px;
-           background:linear-gradient(90deg,rgba(157,78,221,.13),rgba(157,78,221,.03));border:1px solid var(--line)}
-  .insight svg{color:var(--v4);margin-top:3px}
-  .insight b{color:var(--v5);font-weight:700}
+           background:linear-gradient(90deg,#F3EAFF,#FBF8FF);border:1px solid var(--line)}
+  .insight svg{color:var(--v2);margin-top:3px}
+  .insight b{color:var(--v1);font-weight:700}
   .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:-4px 0 8px}
   .legend span{display:flex;align-items:center;gap:6px}
   .legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
   footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--dim);font-size:12px}
 
   /* ================= Floating mini game ================= */
-  #gameWin{position:fixed;left:22px;bottom:22px;width:300px;z-index:50;border-radius:18px;overflow:hidden;background:var(--bg2);
-           border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 40px rgba(123,44,191,.25);animation:winIn .4s cubic-bezier(.2,1.3,.4,1)}
+  #gameWin{position:fixed;left:22px;bottom:22px;width:300px;z-index:50;border-radius:18px;overflow:hidden;background:#fff;
+           border:1px solid var(--line2);box-shadow:0 24px 60px rgba(90,24,154,.3);animation:winIn .4s cubic-bezier(.2,1.3,.4,1)}
   @keyframes winIn{from{transform:translateY(30px) scale(.9);opacity:0}}
   .gw-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;cursor:move;user-select:none;touch-action:none;
-           background:linear-gradient(90deg,rgba(123,44,191,.5),rgba(76,201,240,.15));border-bottom:1px solid var(--line)}
+           background:linear-gradient(90deg,#7B2CBF,#C2369E 60%,#2BB5E8);color:#fff}
   .gw-head b{font-size:14px;display:flex;align-items:center;gap:8px}
   .gw-head .live{width:7px;height:7px;border-radius:50%;background:#5BE7A9;box-shadow:0 0 8px #5BE7A9}
-  .gw-head button{background:rgba(255,255,255,.08);border:0;color:var(--txt);border-radius:8px;width:26px;height:26px;display:inline-grid;place-items:center}
-  .gw-head button:hover{background:rgba(255,255,255,.18)}
+  .gw-head button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:8px;width:26px;height:26px;display:inline-grid;place-items:center}
+  .gw-head button:hover{background:rgba(255,255,255,.35)}
   .gw-hud{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:12px;color:var(--mut)}
   .gw-hud .num{color:var(--txt);font-size:15px;font-weight:700;margin-inline-start:4px}
   .lives{display:flex;gap:4px}.lives i{width:16px;height:5px;border-radius:3px;background:var(--v4);box-shadow:0 0 6px var(--v3)}
-  .lives i.off{background:rgba(255,255,255,.12);box-shadow:none}
+  .lives i.off{background:#E9E1F7;box-shadow:none}
   #gameCv{display:block;width:300px;height:340px;touch-action:none;cursor:pointer}
   #gameWin.min #gameCv,#gameWin.min .gw-hud{display:none}
 
@@ -340,7 +345,7 @@
       <div class="card" id="c5">
         <div class="card-head">
           <div><div class="ch">CHAPTER 05</div><h3>مفارقة الرضا</h3><p class="q">لماذا نزل المتوسط العام رغم تحسّن كل منطقة؟</p></div>
-          <div class="legend"><span><i style="background:#5B4A8B"></i>2024</span><span><i style="background:var(--v4)"></i>2025</span></div>
+          <div class="legend"><span><i style="background:#DCCBF7"></i>2024</span><span><i style="background:var(--v4)"></i>2025</span></div>
         </div>
         <div class="chart-box"><canvas id="satChart"></canvas></div>
         <p class="insight"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span><b>المتوسط قد يخدع:</b> زاد لاعبو أوروبا وآسيا في 2025 وتقييمهم أقل، فسحبوا المتوسط العام لتحت.</span></p>
@@ -402,8 +407,8 @@ document.getElementById("loginForm").addEventListener("submit", e => {
 document.getElementById("logout").addEventListener("click", () => { document.getElementById("pass").value = ""; showLogin(); });
 
 /* ---------- Data (same as the notebook) ---------- */
-const C = {v1:"#5A189A", v2:"#7B2CBF", v3:"#9D4EDD", v4:"#C77DFF", v5:"#E0AAFF", cy:"#4CC9F0", pink:"#FF5D8F", amber:"#FFC24B",
-           mut:"#A99DC6", dim:"#6F6492", grid:"rgba(199,125,255,.08)", muted:"#4B3D78"};
+const C = {v1:"#5A189A", v2:"#7B2CBF", v3:"#9D4EDD", v4:"#C77DFF", v5:"#E0AAFF", cy:"#2BB5E8", pink:"#F2557F", amber:"#FFB020",
+           mut:"#6B5E86", dim:"#A397BE", grid:"rgba(90,24,154,.08)", muted:"#E4D7FA"};
 
 const genres = ["Action","Puzzle","Sports","RPG","Strategy","Casual"];
 const genreData = {
@@ -460,7 +465,7 @@ function buildDashboard(){
   Chart.defaults.font.size = 12;
   Chart.defaults.color = C.mut;
   Chart.defaults.borderColor = C.grid;
-  Object.assign(Chart.defaults.plugins.tooltip, {backgroundColor:"rgba(16,10,32,.95)", borderColor:"rgba(199,125,255,.35)", borderWidth:1,
+  Object.assign(Chart.defaults.plugins.tooltip, {backgroundColor:"rgba(36,10,70,.95)", borderColor:"rgba(199,125,255,.35)", borderWidth:1,
     titleColor:"#F2ECFF", bodyColor:"#D9CEF5", padding:10, cornerRadius:10, displayColors:true, boxPadding:4});
   Chart.defaults.plugins.legend.display = false;
 
@@ -472,7 +477,7 @@ function buildDashboard(){
   const valueLabels = {   // writes the value on each bar
     id:"valueLabels",
     afterDatasetsDraw(chart){
-      const {ctx} = chart; ctx.save(); ctx.font = '600 12px "Space Grotesk",sans-serif'; ctx.fillStyle = "#E9E1FF";
+      const {ctx} = chart; ctx.save(); ctx.font = '600 12px "Space Grotesk",sans-serif'; ctx.fillStyle = "#3C096C";
       chart.data.datasets.forEach((ds,di) => {
         if(ds.hideLabels) return;
         chart.getDatasetMeta(di).data.forEach((bar,i) => {
@@ -491,7 +496,7 @@ function buildDashboard(){
   // 01 Genres — highlight the top genre, others muted
   const topColor = (ctx, top) => {
     const {chart, dataIndex} = ctx; if(!chart.chartArea) return C.muted;
-    return dataIndex === top ? vGrad(chart.ctx, chart.chartArea, C.v5, C.v2) : "#3A2D63";
+    return dataIndex === top ? vGrad(chart.ctx, chart.chartArea, C.v4, C.v1) : "#E4D7FA";
   };
   let gTop = 3;
   const gChart = new Chart(document.getElementById("genreChart"), {
@@ -514,10 +519,10 @@ function buildDashboard(){
     type:"bar",
     data:{labels:s.map(o=>o.g), datasets:[{label:"Reports", data:s.map(o=>o.v), borderRadius:6, borderSkipped:false, maxBarThickness:22,
       backgroundColor:c=>{ const {chart,dataIndex}=c; if(!chart.chartArea) return C.v3;
-        if(dataIndex===0) return hGrad(chart.ctx, chart.chartArea, isRate?C.pink:C.v5, isRate?"#B23A73":C.v2);
-        return isRate ? "#4A2A5E" : "#3A2D63"; }}]},
+        if(dataIndex===0) return hGrad(chart.ctx, chart.chartArea, isRate?"#FF8AAE":C.v4, isRate?C.pink:C.v1);
+        return isRate ? "#FBD5E1" : "#E4D7FA"; }}]},
     options:{indexAxis:"y", maintainAspectRatio:false,
-             scales:{x:{...softY, beginAtZero:true, grace:"14%"}, y:{grid:{display:false}, border:{display:false}, ticks:{color:"#D9CEF5"}}}},
+             scales:{x:{...softY, beginAtZero:true, grace:"14%"}, y:{grid:{display:false}, border:{display:false}, ticks:{color:"#3C2A5E"}}}},
     plugins:[valueLabels]
   });
   segment("repTabs", k => {
@@ -537,8 +542,8 @@ function buildDashboard(){
   new Chart(document.getElementById("monthChart"), {
     type:"line",
     data:{labels, datasets:[
-      {label:"Actual players", data:actual, borderColor:C.v4, borderWidth:2.5, pointRadius:0, pointHoverRadius:5, tension:.35, fill:true,
-       backgroundColor:c=>c.chart.chartArea ? vGrad(c.chart.ctx, c.chart.chartArea, "rgba(199,125,255,.35)", "rgba(199,125,255,0)") : "transparent"},
+      {label:"Actual players", data:actual, borderColor:C.v2, borderWidth:2.5, pointRadius:0, pointHoverRadius:5, tension:.35, fill:true,
+       backgroundColor:c=>c.chart.chartArea ? vGrad(c.chart.ctx, c.chart.chartArea, "rgba(157,78,221,.30)", "rgba(157,78,221,0)") : "transparent"},
       {label:"Expected players", data:expected, borderColor:C.cy, borderWidth:1.8, borderDash:[6,5], pointRadius:0, tension:.35},
       {label:"Above expected (>15%)", data:highPts, borderColor:"#fff", backgroundColor:C.pink, pointRadius:7, pointHoverRadius:9, pointBorderWidth:2, showLine:false}
     ]},
@@ -554,9 +559,9 @@ function buildDashboard(){
     const c = document.createElement("canvas"); wrap.appendChild(c); box.appendChild(wrap);
     minis.push(new Chart(c, {
       type:"line",
-      data:{labels:monthNames, datasets:[{data:vals, borderColor:C.v4, borderWidth:2, pointRadius:0, tension:.35, fill:true,
+      data:{labels:monthNames, datasets:[{data:vals, borderColor:C.v2, borderWidth:2, pointRadius:0, tension:.35, fill:true,
         backgroundColor:x=>x.chart.chartArea ? vGrad(x.chart.ctx, x.chart.chartArea, "rgba(157,78,221,.4)", "rgba(157,78,221,0)") : "transparent"}]},
-      options:{maintainAspectRatio:false, plugins:{title:{display:true, text:name, color:"#F2ECFF", font:{weight:"600", size:13}, padding:{bottom:4}}},
+      options:{maintainAspectRatio:false, plugins:{title:{display:true, text:name, color:"#1E1433", font:{weight:"600", size:13}, padding:{bottom:4}}},
                scales:{y:{beginAtZero:true, max:maxAll, grid:{color:C.grid}, border:{display:false}, ticks:{maxTicksLimit:4, font:{size:10}, callback:v=>v/1000+"k"}},
                        x:{grid:{display:false}, border:{display:false}, ticks:{maxTicksLimit:4, font:{size:10}}}}}
     }));
@@ -567,11 +572,11 @@ function buildDashboard(){
   new Chart(document.getElementById("satChart"), {
     type:"bar",
     data:{labels:[...satRegions, "Overall"], datasets:[
-      {label:"2024", data:[...s24, +wavg(s24,n24).toFixed(2)], backgroundColor:"#5B4A8B", borderRadius:6, maxBarThickness:30},
+      {label:"2024", data:[...s24, +wavg(s24,n24).toFixed(2)], backgroundColor:"#DCCBF7", borderRadius:6, maxBarThickness:30},
       {label:"2025", data:[...s25, +wavg(s25,n25).toFixed(2)], borderRadius:6, maxBarThickness:30,
-       backgroundColor:c=>c.dataIndex===4 ? C.pink : (c.chart.chartArea ? vGrad(c.chart.ctx, c.chart.chartArea, C.v5, C.v2) : C.v4)}
+       backgroundColor:c=>c.dataIndex===4 ? C.pink : (c.chart.chartArea ? vGrad(c.chart.ctx, c.chart.chartArea, C.v4, C.v1) : C.v3)}
     ]},
-    options:{maintainAspectRatio:false, scales:{x:{...noGridX, ticks:{color:c=>c.index===4?"#FF8FB3":C.mut, font:{weight:"600"}}}, y:{...softY, beginAtZero:true, max:5.4}}},
+    options:{maintainAspectRatio:false, scales:{x:{...noGridX, ticks:{color:c=>c.index===4?C.pink:C.mut, font:{weight:"600"}}}, y:{...softY, beginAtZero:true, max:5.4}}},
     plugins:[valueLabels]
   });
 
@@ -588,7 +593,7 @@ function buildDashboard(){
         ctx.strokeRect(cx-w/2, chartArea.bottom-h, w, h);
         ctx.setLineDash([]); ctx.fillStyle = C.amber; ctx.textAlign = "center"; ctx.font = '700 11px "Space Grotesk",sans-serif';
         ctx.fillText("WITHHELD", cx, chartArea.bottom-h-8);
-        ctx.fillStyle = "rgba(255,194,75,.75)"; ctx.font = '500 10px "Space Grotesk",sans-serif';
+        ctx.fillStyle = "#B7791F"; ctx.font = '500 10px "Space Grotesk",sans-serif';
         ctx.fillText(`n=${pubPlayers[i]}`, cx, chartArea.bottom-h/2);
       });
       ctx.restore();
@@ -597,7 +602,7 @@ function buildDashboard(){
   new Chart(document.getElementById("pubChart"), {
     type:"bar",
     data:{labels:pubRegions, datasets:[{label:"Published rate per 1,000", data:pubRates, borderRadius:8, maxBarThickness:46,
-      backgroundColor:c=>c.chart.chartArea ? vGrad(c.chart.ctx, c.chart.chartArea, C.v5, C.v2) : C.v4}]},
+      backgroundColor:c=>c.chart.chartArea ? vGrad(c.chart.ctx, c.chart.chartArea, C.v4, C.v1) : C.v3}]},
     options:{maintainAspectRatio:false, scales:{x:noGridX, y:{...softY, beginAtZero:true, max:22}}},
     plugins:[valueLabels, withheld]
   });
@@ -632,8 +637,8 @@ function segment(id, fn){
   }
   function burst(x,y,col){ for(let i=0;i<12;i++) parts.push({x,y,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4-1,l:30,col}); }
   function bg(){
-    ctx.fillStyle="#0E0920"; ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle="rgba(199,125,255,.07)"; ctx.lineWidth=1;
+    const bgG=ctx.createLinearGradient(0,0,0,H); bgG.addColorStop(0,"#3A0F78"); bgG.addColorStop(1,"#7B2CBF"); ctx.fillStyle=bgG; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle="rgba(255,255,255,.08)"; ctx.lineWidth=1;
     const off=(t*.6)%30;
     for(let y=-30+off;y<H;y+=30){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
     for(let x=0;x<W;x+=30){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
@@ -651,7 +656,7 @@ function segment(id, fn){
     ctx.strokeStyle="#FF5D8F"; ctx.lineWidth=1.6; ctx.shadowColor="#FF5D8F"; ctx.shadowBlur=10;
     for(const s of [-1,1]) for(const k of [-4,0,4]){ ctx.beginPath(); ctx.moveTo(0,k); ctx.lineTo(s*11,k+(k?k/2:0)); ctx.stroke(); }
     ctx.fillStyle="#FF5D8F"; ctx.beginPath(); ctx.ellipse(0,0,6,8,0,0,Math.PI*2); ctx.fill();
-    ctx.shadowBlur=0; ctx.fillStyle="#0E0920"; ctx.fillRect(-.6,-7,1.2,14);
+    ctx.shadowBlur=0; ctx.fillStyle="#3A0F78"; ctx.fillRect(-.6,-7,1.2,14);
     ctx.restore();
   }
   function label(s,y,size,col,w){ ctx.fillStyle=col||"#F2ECFF"; ctx.font=`${w||800} ${size}px Tajawal,sans-serif`; ctx.textAlign="center"; ctx.fillText(s,W/2,y); }
