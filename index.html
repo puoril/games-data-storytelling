@@ -221,6 +221,97 @@
   .story > *:not(.scene){position:relative;z-index:1}
   .card h3 .lv{font-family:var(--px)}
   .gw-head b{font-family:var(--px);letter-spacing:.06em}
+
+  /* ================= Pixel UI kit (purple identity) ================= */
+  :root{--ink:#2B1B4A; --lav:#C9B6F2; --lav2:#E9DFFF; --pinkp:#F3A6D6; --mint:#B8F2C9}
+  html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 11 13' shape-rendering='crispEdges'%3E%3Cpath fill='%232B1B4A' d='M0 0h1v1H0zM0 1h2v1H0zM0 2h1v1H0zM2 2h1v1H2zM0 3h1v1H0zM3 3h1v1H3zM0 4h1v1H0zM4 4h1v1H4zM0 5h1v1H0zM5 5h1v1H5zM0 6h1v1H0zM6 6h1v1H6zM0 7h1v1H0zM7 7h1v1H7zM0 8h1v1H0zM4 8h4v1H4zM0 9h1v1H0zM2 9h1v1H2zM4 9h1v1H4zM0 10h2v1H0zM5 10h1v1H5zM0 11h1v1H0zM5 11h1v1H5zM6 12h1v1H6z'/%3E%3Cpath fill='%23E0AAFF' d='M1 2h1v1H1zM1 3h2v1H1zM1 4h3v1H1zM1 5h4v1H1zM1 6h5v1H1zM1 7h6v1H1zM1 8h3v1H1zM1 9h1v1H1zM3 9h1v1H3z'/%3E%3C/svg%3E") 1 1,auto}
+  button,a,.seg button,input{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 11 13' shape-rendering='crispEdges'%3E%3Cpath fill='%232B1B4A' d='M3 0h2v1H3zM2 1h1v4H2zM5 1h1v3H5zM6 3h2v1H6zM8 4h1v1H8zM9 5h1v5H9zM1 5h1v1H1zM0 6h1v2H0zM1 8h1v2H1zM2 10h1v1H2zM3 11h5v1H3zM8 10h1v1H8z'/%3E%3Cpath fill='%23F3EEFF' d='M3 1h2v4H3zM5 4h3v1H5zM3 5h6v5H3zM1 6h2v2H1zM2 8h1v2H2zM3 10h5v1H3zM6 4h2v1H6z'/%3E%3C/svg%3E") 7 1,pointer}
+  .win-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,var(--lav),#D9C8F7);
+           border-bottom:2px solid var(--ink);padding:5px 8px 5px 10px;font-family:var(--px);font-size:13px;color:var(--ink);letter-spacing:.06em}
+  .wb-btns{display:flex;gap:4px;direction:ltr}
+  .wb-btns i{width:18px;height:16px;display:grid;place-items:center;font-style:normal;font-family:var(--px);font-size:12px;line-height:1;
+             background:#F3EEFF;border:2px solid var(--ink);border-radius:3px;color:var(--ink)}
+  .wb-btns i.x{background:var(--pinkp)}
+
+  /* welcome window */
+  .welcome{background:#FBF8FF!important;backdrop-filter:none!important;border:3px solid var(--ink)!important;border-radius:12px!important;
+           box-shadow:8px 8px 0 rgba(43,27,74,.45)!important;padding:0 34px 26px!important;overflow:visible}
+  .welcome > .win-bar{margin:0 -34px 18px;border-radius:9px 9px 0 0}
+  .w-tag{color:var(--v2)!important;text-shadow:none!important}
+  .w-title{color:var(--v2)!important;text-shadow:4px 4px 0 var(--ink),7px 7px 0 var(--lav)!important}
+  .w-sub{color:var(--mut)!important}
+  .welcome .field label{color:var(--ink)!important;font-weight:700}
+  .welcome .field input{border:2px solid var(--ink)!important;box-shadow:3px 3px 0 var(--ink)!important;border-radius:6px!important;background:#fff!important}
+  .welcome .err{color:#C2185B!important;text-shadow:none!important}
+  .w-info{background:var(--lav2)!important;color:var(--ink)!important;border:2px solid var(--ink)}
+  .w-info code{color:var(--v1)!important}
+  .w-stats span{color:var(--ink)!important;border:2px solid var(--lav)!important;background:#fff}
+  .w-stats b{color:var(--v2)!important}
+  .px-btn{border:2px solid var(--ink)!important;box-shadow:4px 4px 0 var(--ink)!important;border-radius:6px!important;background:var(--v4);color:#fff}
+  .px-btn:active{transform:translate(3px,3px)!important;box-shadow:1px 1px 0 var(--ink)!important}
+  .px-btn.gold{background:var(--v3)!important;color:#fff!important}
+  .px-btn.ghost{background:var(--lav2)!important;color:var(--ink)!important}
+  .bubble{position:absolute;font-family:var(--px);font-size:15px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;
+          padding:6px 12px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+  .bubble::after{content:"";position:absolute;width:10px;height:10px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);
+          bottom:-7px;left:22px;transform:rotate(45deg)}
+  .b1{top:-30px;right:-40px;transform:rotate(4deg);animation:bob 2.4s steps(2) infinite}
+  @keyframes bob{50%{translate:0 -4px}}
+  .welcome .sp1{position:absolute;top:58px;right:-26px}.welcome .sp2{position:absolute;bottom:40px;left:-22px}
+
+  /* dialogs */
+  .overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(43,27,74,.35)}
+  .pxwin{background:#FBF8FF;border:3px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 rgba(43,27,74,.5);overflow:hidden;width:min(360px,92vw)}
+  .pxwin-body{padding:18px 20px 20px;text-align:center}
+  .load-t{font-family:var(--px);font-size:24px;color:var(--ink);text-align:left;direction:ltr}
+  .load-bar{display:flex;gap:4px;border:2px solid var(--ink);padding:4px;margin:10px 0 8px;direction:ltr;background:#fff}
+  .load-bar i{flex:1;height:22px;background:var(--lav2)}
+  .load-bar i.on{background:var(--v3)}
+  .load-s{font-size:13px;color:var(--mut)}
+  .warn-row{display:flex;align-items:center;gap:14px;text-align:right;margin-bottom:16px;color:var(--ink)}
+  .warn-row b{font-family:var(--px);font-size:18px;letter-spacing:.04em}
+
+  /* dashboard windows */
+  .card{padding:0 20px 16px!important;border:2px solid var(--ink)!important;border-radius:10px!important;box-shadow:5px 5px 0 rgba(43,27,74,.18)!important;overflow:hidden}
+  .card > .win-bar{margin:0 -20px 14px}
+  .card .ch{display:none}
+  .kpi{border:2px solid var(--ink)!important;border-radius:10px!important;box-shadow:4px 4px 0 rgba(43,27,74,.18)!important}
+  .kpi:hover{box-shadow:6px 6px 0 rgba(43,27,74,.25)!important}
+  .seg{border:2px solid var(--ink)!important;border-radius:8px!important}
+  .seg button{border-radius:5px!important}
+  .seg button.on{background:var(--v3)!important;box-shadow:2px 2px 0 var(--ink)!important}
+  .insight{position:relative;background:#fff!important;border:2px solid var(--ink)!important;border-radius:10px!important;margin-top:18px!important;box-shadow:3px 3px 0 var(--lav)}
+  .insight::before{content:"";position:absolute;top:-8px;right:30px;width:12px;height:12px;background:#fff;border-left:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
+  .mini{border:2px solid var(--lav)!important;border-radius:8px!important}
+  .story{border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:6px 6px 0 rgba(43,27,74,.25)!important}
+  .chip{border:2px solid var(--lav)}
+
+  /* handheld game console */
+  #gameWin{width:280px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+  .gw-head{background:var(--lav)!important;color:var(--ink)!important;border:2px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;margin:0 18px}
+  .gw-head button{background:#F3EEFF!important;color:var(--ink)!important;border:2px solid var(--ink)!important;width:22px!important;height:20px!important;font-family:var(--px);border-radius:4px!important}
+  .gw-head button#gwClose{background:var(--pinkp)!important}
+  .console{background:linear-gradient(160deg,#B48CF0,#8E5BDA 60%,#7B2CBF);border:3px solid var(--ink);border-radius:26px 26px 44px 44px;padding:16px 14px 14px;
+           box-shadow:8px 8px 0 rgba(43,27,74,.35),inset 0 3px 0 rgba(255,255,255,.35)}
+  .bezel{background:var(--ink);border-radius:12px 12px 26px 12px;padding:8px 10px 12px}
+  .bezel .gw-hud{background:#F3EEFF;border-radius:6px 6px 0 0;font-family:var(--px);color:var(--ink);padding:5px 10px}
+  .bezel .gw-hud .num{font-family:var(--px)}
+  #gameCv{width:100%!important;height:auto!important;aspect-ratio:300/340;display:block;border-radius:0 0 6px 6px}
+  .controls{display:flex;justify-content:space-between;align-items:center;padding:14px 10px 4px;direction:ltr}
+  .dpad{display:grid;grid-template-columns:repeat(3,22px);grid-template-rows:repeat(3,22px)}
+  .dp{border:0;background:var(--ink);padding:0}
+  .dp.u{grid-area:1/2;border-radius:5px 5px 0 0}.dp.l{grid-area:2/1;border-radius:5px 0 0 5px}.dp.c{grid-area:2/2}.dp.r{grid-area:2/3;border-radius:0 5px 5px 0}.dp.d{grid-area:3/2;border-radius:0 0 5px 5px}
+  .dp.l:active,.dp.r:active,.dp.l.press,.dp.r.press{background:#4B3378}
+  .ab{display:flex;gap:12px;transform:rotate(-18deg)}
+  .abb{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);font-family:var(--px);font-size:16px;color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+  .abb.a{background:var(--pinkp)}.abb.b{background:var(--lav2)}
+  .abb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+  .ss{display:flex;justify-content:center;gap:22px;direction:ltr;margin-top:6px}
+  .ss span{font-family:var(--px);font-size:10px;color:#fff;opacity:.85;letter-spacing:.1em;position:relative;padding-top:10px}
+  .ss span::before{content:"";position:absolute;top:0;left:50%;translate:-50% 0;width:30px;height:7px;border-radius:5px;background:var(--ink)}
+  #gameWin.min .console .bezel,#gameWin.min .controls,#gameWin.min .ss{display:none}
+  #gameWin.min .console{padding:8px;border-radius:0 0 20px 20px}
+  @media (max-width:560px){#gameWin{width:250px!important}}
 </style>
 </head>
 <body>
@@ -241,6 +332,9 @@
   </div>
 
   <div class="welcome">
+    <div class="win-bar"><span class="wb-t">WELCOME.exe</span><span class="wb-btns"><i>–</i><i>□</i><i class="x">×</i></span></div>
+    <div class="bubble b1" dir="ltr">hey player!</div>
+    <i class="spr sp1" data-s="sparkle" data-p="4"></i><i class="spr sp2" data-s="sparkle" data-p="3"></i>
     <div class="w-tag"><i class="spr" data-s="coin" data-p="3"></i>GAMES DATA LAB<i class="spr" data-s="coin" data-p="3"></i></div>
     <h1 class="w-title">WELCOME</h1>
     <p class="w-sub">مختبر بيانات الألعاب · من أرقام اللاعبين إلى قصة واضحة لصاحب القرار</p>
@@ -272,6 +366,28 @@
   </div>
   <div class="login-foot">أكاديمية سدايا · الهيئة السعودية للبيانات والذكاء الاصطناعي</div>
 </section>
+
+
+<!-- ================= Pixel dialogs ================= -->
+<div class="overlay" id="loader" hidden>
+  <div class="pxwin small">
+    <div class="win-bar"><span class="wb-t">SYSTEM</span><span class="wb-btns"><i class="x">×</i></span></div>
+    <div class="pxwin-body">
+      <div class="load-t" dir="ltr">LOADING...</div>
+      <div class="load-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="load-s">جارٍ تجهيز لوحة البيانات</div>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="confirm" hidden>
+  <div class="pxwin small">
+    <div class="win-bar"><span class="wb-t">WARNING</span><span class="wb-btns"><i class="x" id="cfX">×</i></span></div>
+    <div class="pxwin-body">
+      <div class="warn-row"><i class="spr" data-s="warn" data-p="4"></i><div><b dir="ltr">ARE YOU SURE?</b><br><span>تسجيل الخروج من اللوحة؟</span></div></div>
+      <div class="w-btns"><button class="px-btn" id="cfYes">YES</button><button class="px-btn ghost" id="cfNo">NO</button></div>
+    </div>
+  </div>
+</div>
 
 <!-- ================= Dashboard ================= -->
 <section id="dash">
@@ -428,16 +544,25 @@
     <div class="gw-head" id="gwHead">
       <b><span class="live"></span>DATA CATCHER</b>
       <span>
-        <button id="gwMin" title="تصغير"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 12h14"/></svg></button>
-        <button id="gwClose" title="إغلاق"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="gwMin" title="تصغير">–</button>
+        <button id="gwClose" title="إغلاق">×</button>
       </span>
     </div>
-    <div class="gw-hud">
-      <span>النقاط<span class="num" id="gwScore">0</span></span>
-      <span class="lives" id="gwLives"><i></i><i></i><i></i></span>
-      <span>الأفضل<span class="num" id="gwBest">0</span></span>
+    <div class="console">
+      <div class="bezel">
+        <div class="gw-hud">
+          <span>SCORE<span class="num" id="gwScore">0</span></span>
+          <span class="lives" id="gwLives"><i></i><i></i><i></i></span>
+          <span>BEST<span class="num" id="gwBest">0</span></span>
+        </div>
+        <canvas id="gameCv" width="300" height="340"></canvas>
+      </div>
+      <div class="controls">
+        <div class="dpad"><button class="dp u" tabindex="-1"></button><button class="dp l" id="dpL" aria-label="يسار"></button><button class="dp c" tabindex="-1"></button><button class="dp r" id="dpR" aria-label="يمين"></button><button class="dp d" tabindex="-1"></button></div>
+        <div class="ab"><button class="abb b" id="btnB">B</button><button class="abb a" id="btnA">A</button></div>
+      </div>
+      <div class="ss"><span>SELECT</span><span>START</span></div>
     </div>
-    <canvas id="gameCv" width="300" height="340"></canvas>
   </div>
 </section>
 
@@ -445,20 +570,28 @@
 
 /* ---------- Pixel sprites (drawn as tiny SVG grids) ---------- */
 (function(){
-  const PAL={W:"#F4EEFF",L:"#D8C9F7",X:"#A98FE0",Y:"#FFE08A",O:"#F2B84B",G:"#4CAF50",D:"#2E7D32",H:"#7BD389",B:"#7A5236",R:"#FF5D8F",r:"#C2185B",P:"#E0AAFF",V:"#9D4EDD",K:"#3C096C"};
+  const PAL={M:"#B8F2C9",W:"#F4EEFF",L:"#D8C9F7",X:"#A98FE0",Y:"#FFE08A",O:"#F2B84B",G:"#4CAF50",D:"#2E7D32",H:"#7BD389",B:"#7A5236",R:"#FF5D8F",r:"#C2185B",P:"#F3A6D6",V:"#9D4EDD",K:"#3C096C"};
   const S={
     cloud:["....LLLL........","..LLWWWWLL..LL..",".LWWWWWWWWLLWWL.","LWWWWWWWWWWWWWWL","XWWWWWWWWWWWWWWX",".XXXXXXXXXXXXXX."],
     moon:["...YYYY...","..YYYYYY..",".YYYYOYYY.","YYYYYYYYYY","YYOYYYYYYY","YYYYYYYOYY","YYYYYYYYYY",".YYYOYYYY.","..YYYYYY..","...YYYY..."],
     tree:["....GGGG....","..GGHHGGGG..",".GGHHGGGGGG.","GGGGGGGGDGGG","GGHGGGGDDGGG","GGGGGGGGGGGG",".GGDGGGGGDG.","..GGGDDGGG..","....GBBG....",".....BB.....",".....BB.....","....BBBB...."],
     flower:[".R.R.",".RYR.","..R..","..G..",".GG..","..G.."],
     heart:[".RR.RR.","RRRRRRR","RRRRRRR",".RRRRR.","..RRR..","...R..."],
-    coin:[".OOOO.","OYYYYO","OYOOYO","OYOOYO","OYYYYO",".OOOO."]
+    coin:[".OOOO.","OYYYYO","OYOOYO","OYOOYO","OYYYYO",".OOOO."],
+    sparkle:["...K...","...M...","..KMK..","KMMMMMK","..KMK..","...M...","...K..."],
+    warn:["....K....","...KYK...","...KYK...","..KYKYK..","..KYKYK..",".KYYKYYK.",".KYYYYYK.","KYYYKYYYK","KKKKKKKKK"]
   };
   document.querySelectorAll(".spr[data-s]").forEach(el=>{
     const m=S[el.dataset.s], p=+(el.dataset.p||4); if(!m) return;
     const w=m[0].length, h=m.length; let r="";
     m.forEach((row,y)=>[...row].forEach((c,x)=>{ if(PAL[c]) r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PAL[c]}"/>`; }));
     el.innerHTML=`<svg width="${w*p}" height="${h*p}" viewBox="0 0 ${w} ${h}">${r}</svg>`;
+  });
+  document.querySelectorAll(".card").forEach(card=>{
+    const ch=card.querySelector(".ch"); const t=ch?ch.textContent.trim().replace(" ","_")+".exe":"WINDOW";
+    const bar=document.createElement("div"); bar.className="win-bar";
+    bar.innerHTML=`<span class="wb-t">${t}</span><span class="wb-btns"><i>–</i><i>□</i><i class="x">×</i></span>`;
+    card.prepend(bar);
   });
   const info=document.getElementById("wInfo");
   document.getElementById("hintBtn").onclick=()=>{ info.animate([{transform:"scale(1)"},{transform:"scale(1.08)"},{transform:"scale(1)"}],{duration:300}); };
@@ -480,10 +613,18 @@ document.getElementById("loginForm").addEventListener("submit", e => {
   const p = document.getElementById("pass").value;
   const err = document.getElementById("err");
   if(!u || !p){ err.textContent = "أدخل اسم المستخدم وكلمة المرور"; return; }
-  if(u === DEMO_USER && p === DEMO_PASS){ err.textContent = ""; showDash(); }
+  if(u === DEMO_USER && p === DEMO_PASS){ err.textContent = ""; runLoader(showDash); }
   else { err.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة"; }
 });
-document.getElementById("logout").addEventListener("click", () => { document.getElementById("pass").value = ""; showLogin(); });
+function runLoader(done){
+  const ov=document.getElementById("loader"), segs=[...ov.querySelectorAll(".load-bar i")];
+  segs.forEach(x=>x.classList.remove("on")); ov.hidden=false; let k=0;
+  const iv=setInterval(()=>{ if(k<segs.length){ segs[k++].classList.add("on"); } else { clearInterval(iv); ov.hidden=true; done(); } },140);
+}
+const cf=document.getElementById("confirm");
+document.getElementById("logout").addEventListener("click", () => { cf.hidden=false; });
+document.getElementById("cfNo").onclick = document.getElementById("cfX").onclick = () => { cf.hidden=true; };
+document.getElementById("cfYes").onclick = () => { cf.hidden=true; document.getElementById("pass").value = ""; showLogin(); };
 
 /* ---------- Data (same as the notebook) ---------- */
 const C = {v1:"#5A189A", v2:"#7B2CBF", v3:"#9D4EDD", v4:"#C77DFF", v5:"#E0AAFF", cy:"#2BB5E8", pink:"#F2557F", amber:"#FFB020",
@@ -800,6 +941,12 @@ function segment(id, fn){
     win.style.left=Math.max(0,Math.min(innerWidth-win.offsetWidth,e.clientX-drag.dx))+"px";
     win.style.top=Math.max(0,Math.min(innerHeight-44,e.clientY-drag.dy))+"px"; win.style.bottom="auto"; });
   head.addEventListener("pointerup", ()=>drag=null);
+  const hold=(id,key)=>{ const b=document.getElementById(id);
+    const on=e=>{e.preventDefault(); keys[key]=1; b.classList.add("press");}, off=()=>{keys[key]=0; b.classList.remove("press");};
+    b.addEventListener("pointerdown",on); ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,off)); };
+  hold("dpL","ArrowLeft"); hold("dpR","ArrowRight");
+  document.getElementById("btnA").onclick=()=>{ if(st!=="play") reset(); };
+  document.getElementById("btnB").onclick=()=>{ if(st==="play") over(); };
   window.openGameOnLogin=()=>setTimeout(open,1200);
   window.closeGame=close;
 })();
