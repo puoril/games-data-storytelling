@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة بيانات الألعاب | Games Data Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --p900:#3C096C; --p700:#5A189A; --p600:#7B2CBF; --p500:#9D4EDD; --p400:#C77DFF; --p200:#E0AAFF; --p50:#F6EEFF;
+    --ink:#1E1430; --muted:#6B5E80; --line:#E7DDF5; --bg:#FAF7FE; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  button{font-family:inherit;cursor:pointer}
+
+  /* ---------- Login ---------- */
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+         background:linear-gradient(160deg,var(--p900),var(--p600))}
+  .login-card{background:var(--card);width:100%;max-width:380px;border-radius:18px;padding:32px 28px}
+  .login-card h1{margin:0 0 4px;font-size:22px;color:var(--p700)}
+  .login-card p.sub{margin:0 0 22px;color:var(--muted);font-size:14px}
+  .login-card label{display:block;font-size:14px;margin:14px 0 6px;font-weight:600}
+  .login-card input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit}
+  .login-card input:focus{outline:2px solid var(--p400);border-color:var(--p400)}
+  .btn{background:var(--p600);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:600}
+  .btn:hover{background:var(--p700)}
+  .login-card .btn{width:100%;margin-top:20px}
+  .err{color:#B00020;font-size:13px;min-height:18px;margin-top:8px}
+  .hint{margin-top:16px;background:var(--p50);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--p700)}
+
+  /* ---------- Dashboard ---------- */
+  #dash{display:none}
+  header{background:var(--p900);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  header h1{margin:0;font-size:20px}
+  header .who{font-size:13px;opacity:.85}
+  header .btn{background:transparent;border:1px solid rgba(255,255,255,.5);padding:8px 14px;font-size:13px}
+  main{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
+  .note{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .kpi .lbl{font-size:13px;color:var(--muted)}
+  .kpi .val{font-size:26px;font-weight:700;color:var(--p700);margin-top:4px}
+  .kpi .sm{font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h2{margin:0 0 2px;font-size:16px}
+  .card .q{margin:0 0 10px;font-size:13px;color:var(--muted)}
+  .card .insight{margin:10px 0 0;font-size:14px;background:var(--p50);border-right:4px solid var(--p600);padding:8px 12px;border-radius:6px}
+  .chart-box{position:relative;height:280px}
+  .tabs{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#fff;color:var(--p700);border-radius:999px;padding:5px 12px;font-size:13px}
+  .tab.on{background:var(--p600);color:#fff;border-color:var(--p600)}
+  .multiples{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .multiples .mini{position:relative;height:150px}
+  .full{grid-column:1/-1}
+  .card,.mini,.chart-box,.kpi{min-width:0}
+  .chart-box canvas,.mini canvas{max-width:100%}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.multiples{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- ================= Login screen ================= -->
+<section id="login">
+  <div class="login-card">
+    <h1>لوحة بيانات الألعاب 🎮</h1>
+    <p class="sub">Games Data Dashboard — سجّل الدخول لعرض اللوحة</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="user">اسم المستخدم</label>
+      <input id="user" type="text" placeholder="Username">
+      <label for="pass">كلمة المرور</label>
+      <input id="pass" type="password" placeholder="Password">
+      <button class="btn" type="submit">دخول</button>
+      <div class="err" id="err"></div>
+    </form>
+    <div class="hint">للتجربة (Demo): اسم المستخدم <b>player</b> — كلمة المرور <b>2026</b></div>
+  </div>
+</section>
+
+<!-- ================= Dashboard ================= -->
+<section id="dash">
+  <header>
+    <div>
+      <h1>لوحة بيانات الألعاب — Games Data Dashboard</h1>
+      <div class="who">مشروع سرد القصص بالبيانات · أكاديمية سدايا</div>
+    </div>
+    <button class="btn" id="logout">تسجيل خروج</button>
+  </header>
+
+  <main>
+    <p class="note">جميع البيانات افتراضية لأغراض التدريب، ومأخوذة من تحليلات الـ Notebook في هذا المستودع.</p>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">أكثر نوع لعب</div><div class="val">RPG</div><div class="sm">15 ساعة أسبوعياً · تقييم 4.7</div></div>
+      <div class="kpi"><div class="lbl">أعلى معدل بلاغات</div><div class="val">Puzzle</div><div class="sm">14.6 بلاغ لكل 1,000 لاعب</div></div>
+      <div class="kpi"><div class="lbl">ذروة اللاعبين</div><div class="val">يوليو</div><div class="sm">أعلى من المتوسط بـ 44%</div></div>
+      <div class="kpi"><div class="lbl">الرضا العام 2025</div><div class="val">3.96</div><div class="sm">نزل رغم تحسن كل المناطق</div></div>
+    </div>
+
+    <div class="grid">
+      <!-- 1. Genres -->
+      <div class="card">
+        <h2>أنواع الألعاب</h2>
+        <p class="q">أي نوع يُلعب أكثر، ويُصرف عليه أكثر، ويُقيَّم أعلى؟</p>
+        <div class="tabs" id="genreTabs">
+          <button class="tab on" data-k="hours">ساعات اللعب</button>
+          <button class="tab" data-k="spend">الصرف (ريال)</button>
+          <button class="tab" data-k="rating">التقييم</button>
+        </div>
+        <div class="chart-box"><canvas id="genreChart"></canvas></div>
+        <p class="insight">Sports الأكثر صرفاً لكن تقييمه الأقل — الصرف لا يعني أن اللعبة محبوبة أكثر.</p>
+      </div>
+
+      <!-- 2. Reports count vs rate -->
+      <div class="card">
+        <h2>البلاغات: العدد مقابل المعدل</h2>
+        <p class="q">أي لعبة تجربتها أسوأ فعلاً؟</p>
+        <div class="tabs" id="repTabs">
+          <button class="tab on" data-k="count">بالعدد</button>
+          <button class="tab" data-k="rate">لكل 1,000 لاعب</button>
+        </div>
+        <div class="chart-box"><canvas id="repChart"></canvas></div>
+        <p class="insight">بالعدد Shooter الأول، لكن بالمعدل Puzzle هو الأسوأ لأن لاعبيه أقل.</p>
+      </div>
+
+      <!-- 3. Monthly players -->
+      <div class="card full">
+        <h2>اللاعبون شهرياً: الفعلي مقابل المتوقع (2023–2025)</h2>
+        <p class="q">متى زاد اللاعبون أكثر من المتوقع بأكثر من 15%؟</p>
+        <div class="chart-box" style="height:300px"><canvas id="monthChart"></canvas></div>
+        <p class="insight">3 قمم غير معتادة: مارس 2024 (+22%) مع تحديث كبير، يناير 2025 (+18%) مع بطولة، نوفمبر 2025 (+27%) مع موسم جديد.</p>
+      </div>
+
+      <!-- 4. Regions small multiples -->
+      <div class="card full">
+        <h2>اللاعبون حسب المنطقة (2025)</h2>
+        <p class="q">المقياس الموحد يقارن الحجم، والمستقل يوضح النمط.</p>
+        <div class="tabs" id="scaleTabs">
+          <button class="tab on" data-k="shared">مقياس موحد</button>
+          <button class="tab" data-k="free">مقياس مستقل</button>
+        </div>
+        <div class="multiples" id="multiples"></div>
+        <p class="insight">السعودية والخليج وأمريكا ترتفع في الصيف، أوروبا ترتفع في الشتاء، وآسيا تنمو بثبات.</p>
+      </div>
+
+      <!-- 5. Satisfaction reversal -->
+      <div class="card">
+        <h2>رضا اللاعبين حسب المنطقة</h2>
+        <p class="q">لماذا نزل المتوسط العام رغم تحسن كل منطقة؟</p>
+        <div class="chart-box"><canvas id="satChart"></canvas></div>
+        <p class="insight">زاد لاعبو أوروبا وآسيا في 2025 وتقييمهم أقل، فسحبوا المتوسط العام لتحت.</p>
+      </div>
+
+      <!-- 6. Publication rule -->
+      <div class="card">
+        <h2>قاعدة النشر — لعبة Puzzle</h2>
+        <p class="q">ننشر المعدل فقط إذا وُجد 10 بلاغات و1,000 لاعب على الأقل.</p>
+        <div class="chart-box"><canvas id="pubChart"></canvas></div>
+        <p class="insight">أوروبا محجوبة (6 بلاغات، 380 لاعب) — أعلى معدل جاء من أصغر عينة.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>إعداد: ليان عايض (Layan Ayedh) · مسار علم البيانات — تصوير البيانات وسرد القصص · أكاديمية سدايا</footer>
+</section>
+
+<script>
+/* ---------- Login (demo only, no real accounts) ---------- */
+const DEMO_USER = "player", DEMO_PASS = "2026";
+const loginEl = document.getElementById("login"), dashEl = document.getElementById("dash");
+let built = false;
+
+function showDash(){ loginEl.style.display = "none"; dashEl.style.display = "block"; if(!built){ buildDashboard(); built = true; } }
+function showLogin(){ dashEl.style.display = "none"; loginEl.style.display = "flex"; }
+
+document.getElementById("loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const u = document.getElementById("user").value.trim();
+  const p = document.getElementById("pass").value;
+  const err = document.getElementById("err");
+  if(!u || !p){ err.textContent = "أدخل اسم المستخدم وكلمة المرور"; return; }
+  if(u === DEMO_USER && p === DEMO_PASS){ err.textContent = ""; showDash(); }
+  else { err.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة"; }
+});
+document.getElementById("logout").addEventListener("click", () => {
+  document.getElementById("pass").value = ""; showLogin();
+});
+
+/* ---------- Data (same as the notebook) ---------- */
+const P = {p900:"#3C096C", p700:"#5A189A", p600:"#7B2CBF", p500:"#9D4EDD", p400:"#C77DFF", p200:"#E0AAFF"};
+
+const genres = ["Action","Puzzle","Sports","RPG","Strategy","Casual"];
+const genreData = {
+  hours:  {vals:[12,4,8,15,10,6],            label:"Hours per week"},
+  spend:  {vals:[150,30,220,180,90,60],      label:"Spend (SAR)"},
+  rating: {vals:[4.2,4.6,3.8,4.7,4.3,3.9],   label:"Rating (out of 5)"}
+};
+
+const games   = ["Shooter","Sports","Action","Racing","RPG","Strategy","Puzzle","Casual","Fighting"];
+const reports = [640,410,365,228,275,190,182,120,160];
+const players = [125000,64000,52000,18000,47000,41000,12500,33000,36000];
+const rates   = reports.map((r,i) => +(r/players[i]*1000).toFixed(1));
+
+const baseYear = 2023, growth = 0.10;
+const monthly = [48000,46000,51000,55000,59000,74000,90000,88000,60000,57000,53000,68000];
+const boost = {"2024-03":0.22, "2025-01":0.18, "2025-11":0.27};
+const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+const regions = {
+  "Saudi":   [42000,44000,46000,48000,52000,64000,78000,74000,55000,50000,47000,58000],
+  "Gulf":    [15000,16000,17000,18000,21000,27000,33000,31000,22000,19000,17000,21000],
+  "Europe":  [9000,8500,7800,7000,6500,6000,5800,6200,7500,8800,10500,12000],
+  "Asia":    [6000,6200,6500,6800,7100,7400,7700,8000,8300,8600,8900,9200],
+  "America": [3000,3200,3100,3300,3500,4800,5200,5000,3400,3300,3600,4200]
+};
+
+const satRegions = ["Saudi","Gulf","Europe","Asia"];
+const s24 = [4.5,4.2,3.7,3.5], s25 = [4.6,4.3,3.8,3.6];
+const n24 = [500,250,150,100],  n25 = [200,150,300,350];
+const wavg = (s,n) => s.reduce((a,v,i)=>a+v*n[i],0) / n.reduce((a,b)=>a+b,0);
+
+const pubRegions = ["Saudi","Gulf","Europe","Asia","America"];
+const pubReports = [76,64,6,15,21], pubPlayers = [5200,4300,380,1250,1370];
+
+/* ---------- Charts ---------- */
+function buildDashboard(){
+  Chart.defaults.font.family = '"Segoe UI",Tahoma,Arial,sans-serif';
+  Chart.defaults.color = "#4A3F5C";
+  const valueLabels = {   // writes the value on top of each bar
+    id:"valueLabels",
+    afterDatasetsDraw(chart){
+      const {ctx} = chart; ctx.save(); ctx.font = "12px sans-serif"; ctx.fillStyle = "#3C096C";
+      chart.data.datasets.forEach((ds,di) => {
+        if(ds.hideLabels) return;
+        chart.getDatasetMeta(di).data.forEach((bar,i) => {
+          const v = ds.data[i]; if(v == null) return;
+          const horiz = chart.options.indexAxis === "y";
+          ctx.textAlign = horiz ? "left" : "center";
+          ctx.fillText(v.toLocaleString(), horiz ? bar.x + 6 : bar.x, horiz ? bar.y + 4 : bar.y - 6);
+        });
+      });
+      ctx.restore();
+    }
+  };
+
+  // 1. Genres
+  const gChart = new Chart(document.getElementById("genreChart"), {
+    type:"bar",
+    data:{labels:genres, datasets:[{label:genreData.hours.label, data:genreData.hours.vals,
+          backgroundColor:genres.map((g,i)=> i===3 ? P.p700 : P.p400), borderRadius:6}]},
+    options:{maintainAspectRatio:false, plugins:{legend:{display:false}},
+             scales:{y:{beginAtZero:true, grace:"12%"}}},
+    plugins:[valueLabels]
+  });
+  document.querySelectorAll("#genreTabs .tab").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#genreTabs .tab").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    const d = genreData[b.dataset.k], top = d.vals.indexOf(Math.max(...d.vals));
+    gChart.data.datasets[0].data = d.vals; gChart.data.datasets[0].label = d.label;
+    gChart.data.datasets[0].backgroundColor = genres.map((g,i)=> i===top ? P.p700 : P.p400);
+    gChart.options.scales.y.max = b.dataset.k === "rating" ? 5 : undefined;
+    gChart.update();
+  });
+
+  // 2. Reports count vs rate (sorted, horizontal)
+  function sortedBy(arr){ return games.map((g,i)=>({g,v:arr[i]})).sort((a,b)=>b.v-a.v); }
+  let s = sortedBy(reports);
+  const rChart = new Chart(document.getElementById("repChart"), {
+    type:"bar",
+    data:{labels:s.map(o=>o.g), datasets:[{label:"Reports", data:s.map(o=>o.v), backgroundColor:P.p600, borderRadius:5}]},
+    options:{indexAxis:"y", maintainAspectRatio:false, plugins:{legend:{display:false}},
+             scales:{x:{beginAtZero:true, grace:"12%"}}},
+    plugins:[valueLabels]
+  });
+  document.querySelectorAll("#repTabs .tab").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#repTabs .tab").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    const isRate = b.dataset.k === "rate"; s = sortedBy(isRate ? rates : reports);
+    rChart.data.labels = s.map(o=>o.g); rChart.data.datasets[0].data = s.map(o=>o.v);
+    rChart.data.datasets[0].label = isRate ? "Reports per 1,000 players" : "Reports";
+    rChart.data.datasets[0].backgroundColor = isRate ? P.p400 : P.p600;
+    rChart.update();
+  });
+
+  // 3. Monthly players: actual vs expected
+  const labels = [], actual = [], expected = [], highPts = [];
+  for(let y = 0; y < 3; y++){
+    for(let m = 0; m < 12; m++){
+      const key = `${baseYear+y}-${String(m+1).padStart(2,"0")}`;
+      const exp = monthly[m] * Math.pow(1+growth, y);
+      const act = Math.round(exp * (1 + (boost[key] || 0)));
+      labels.push(`${monthNames[m]} ${baseYear+y}`); expected.push(Math.round(exp)); actual.push(act);
+      highPts.push((act-exp)/exp*100 > 15 ? act : null);
+    }
+  }
+  new Chart(document.getElementById("monthChart"), {
+    type:"line",
+    data:{labels, datasets:[
+      {label:"Actual players", data:actual, borderColor:P.p600, backgroundColor:P.p600, pointRadius:3, tension:.25},
+      {label:"Expected players", data:expected, borderColor:P.p400, borderDash:[6,5], pointRadius:0, tension:.25},
+      {label:"Above expected (>15%)", data:highPts, borderColor:"#D62828", backgroundColor:"#D62828", pointRadius:7, showLine:false}
+    ]},
+    options:{maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
+             scales:{y:{beginAtZero:true}, x:{ticks:{maxRotation:0, autoSkip:true, maxTicksLimit:12}}}}
+  });
+
+  // 4. Small multiples with shared / free scale
+  const box = document.getElementById("multiples");
+  const minis = [];
+  const maxAll = Math.max(...Object.values(regions).flat());
+  Object.entries(regions).forEach(([name, vals]) => {
+    const wrap = document.createElement("div"); wrap.className = "mini";
+    const c = document.createElement("canvas"); wrap.appendChild(c); box.appendChild(wrap);
+    minis.push(new Chart(c, {
+      type:"line",
+      data:{labels:monthNames, datasets:[{data:vals, borderColor:P.p600, backgroundColor:P.p600, pointRadius:2, borderWidth:2}]},
+      options:{maintainAspectRatio:false, plugins:{legend:{display:false}, title:{display:true, text:name}},
+               scales:{y:{beginAtZero:true, max:maxAll, ticks:{maxTicksLimit:4}}, x:{ticks:{maxTicksLimit:4}}}}
+    }));
+  });
+  document.querySelectorAll("#scaleTabs .tab").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#scaleTabs .tab").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    minis.forEach(ch => { ch.options.scales.y.max = b.dataset.k === "shared" ? maxAll : undefined; ch.update(); });
+  });
+
+  // 5. Satisfaction reversal (Overall = weighted by number of players)
+  new Chart(document.getElementById("satChart"), {
+    type:"bar",
+    data:{labels:[...satRegions, "Overall"], datasets:[
+      {label:"2024", data:[...s24, +wavg(s24,n24).toFixed(2)], backgroundColor:P.p400, borderRadius:5},
+      {label:"2025", data:[...s25, +wavg(s25,n25).toFixed(2)], backgroundColor:P.p700, borderRadius:5}
+    ]},
+    options:{maintainAspectRatio:false, scales:{y:{beginAtZero:true, max:5.4}}},
+    plugins:[valueLabels]
+  });
+
+  // 6. Publication rule
+  const ok = pubReports.map((r,i) => r >= 10 && pubPlayers[i] >= 1000);
+  const pubRates = pubReports.map((r,i) => ok[i] ? +(r/pubPlayers[i]*1000).toFixed(1) : null);
+  new Chart(document.getElementById("pubChart"), {
+    type:"bar",
+    data:{labels:pubRegions.map((r,i)=> ok[i] ? r : r + " (Withheld)"),
+          datasets:[{label:"Published rate per 1,000", data:pubRates, backgroundColor:P.p600, borderRadius:5}]},
+    options:{maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, grace:"12%"}}},
+    plugins:[valueLabels]
+  });
+}
+</script>
+</body>
+</html>
