@@ -133,7 +133,7 @@
          background-image:radial-gradient(rgba(255,255,255,.28) 1px,transparent 1px);background-size:18px 18px;
          mask-image:linear-gradient(90deg,transparent,#000);-webkit-mask-image:linear-gradient(90deg,transparent,#000)}
   .story .tag{font-size:12px;color:rgba(255,255,255,.75);letter-spacing:.12em;font-family:var(--num)}
-  .story h2{margin:6px 0 6px;font-size:clamp(20px,2.3vw,28px);font-weight:800;max-width:780px;position:relative;z-index:1}
+  .story h2{margin:6px 0 6px;font-size:clamp(20px,2.3vw,28px);font-weight:800;max-width:none;position:relative;z-index:1}
   .story h2 em{font-style:normal;color:#fff;background:rgba(255,255,255,.18);padding:0 8px;border-radius:8px}
   .story h2 em.c{background:rgba(43,181,232,.45)} .story h2 em.p{background:rgba(242,85,127,.5)}
   .story p{margin:0;color:rgba(255,255,255,.82);max-width:700px;position:relative;z-index:1}
@@ -291,7 +291,7 @@
   .chip{border:2px solid var(--lav)}
 
   /* handheld game console */
-  #gameWin{width:280px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+  #gameWin{width:250px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
   .gw-head{background:var(--lav)!important;color:var(--ink)!important;border:2px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;margin:0 18px}
   .gw-head button{background:#F3EEFF!important;color:var(--ink)!important;border:2px solid var(--ink)!important;width:22px!important;height:20px!important;font-family:var(--px);border-radius:4px!important}
   .gw-head button#gwClose{background:var(--pinkp)!important}
@@ -315,7 +315,7 @@
   .ss span::before{content:"";position:absolute;top:0;left:50%;translate:-50% 0;width:30px;height:7px;border-radius:5px;background:var(--ink)}
   #gameWin.min .console .bezel,#gameWin.min .controls,#gameWin.min .ss{display:none}
   #gameWin.min .console{padding:8px;border-radius:0 0 20px 20px}
-  @media (max-width:560px){#gameWin{width:250px!important}}
+  @media (max-width:560px){#gameWin{width:210px!important}}
 
   .hint-k{font-weight:500;font-size:11px;color:var(--mut);margin-inline-start:6px;background:var(--lav2);border-radius:5px;padding:1px 6px}
   .hint-k code{font-family:var(--px);font-size:12px;color:var(--v1)}
@@ -416,7 +416,7 @@
     </div>
     <button class="play-btn" id="goPlay">
       <svg class="i" viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.6 14a3 3 0 0 0 5.3 2.5L9 14h6l2.1 2.5a3 3 0 0 0 5.3-2.5l-1.2-5.8A4 4 0 0 0 17.3 5z"/></svg>
-      <span>استراحة اللاعب<small>لعبة صيّاد البيانات</small></span>
+      <span>استراحة اللاعب<small>لعبة جمع النقاط</small></span>
     </button>
     <div class="user">
       <div class="avatar">P</div>
@@ -448,8 +448,8 @@
         <div class="grass"></div>
       </div>
       <div class="tag">THE STORY IN ONE LINE</div>
-      <h2>اللاعبون يحبون <em>RPG</em>، ويشتكون من <em class="p">Puzzle</em>، ويزيدون في <em class="c">الصيف</em>، والمتوسط العام قد يخدعك.</h2>
-      <p>ست محطات تحليل، كل محطة تجيب عن سؤال واحد يهم صاحب القرار.</p>
+      <h2><em>RPG</em> الأعلى لعباً، و<em class="p">Puzzle</em> الأعلى بلاغات، و<em class="c">الصيف</em> موسم الذروة.</h2>
+      <p>ست محطات تحليلية تجيب عن أسئلة صاحب القرار، وتبيّن متى يكون المتوسط العام مضللاً.</p>
     </div>
 
     <div class="kpis">
@@ -549,7 +549,7 @@
   <!-- ================= Floating mini game ================= -->
   <div id="gameWin" hidden>
     <div class="gw-head" id="gwHead">
-      <b><span class="live"></span>DATA CATCHER</b>
+      <b><span class="live"></span>MINI GAME</b>
       <span>
         <button id="gwMin" title="تصغير">–</button>
         <button id="gwClose" title="إغلاق">×</button>
@@ -892,7 +892,7 @@ function segment(id, fn){
     bg();
     if(st!=="play"){
       diamond(W/2-34,H/2-70,12,"#C77DFF"); diamond(W/2,H/2-78,15,"#4CC9F0"); diamond(W/2+34,H/2-70,12,"#FFC24B");
-      label(st==="start"?"صيّاد البيانات":"انتهت الجولة",H/2-20,22);
+      label(st==="start"?"جمع النقاط":"انتهت الجولة",H/2-20,22);
       if(st==="over") label(score+" نقطة"+(score>0&&score>=best?" · رقم قياسي":""),H/2+10,16,"#FFC24B",700);
       label("اجمع نقاط البيانات وتجنّب البق",H/2+(st==="over"?40:14),13,"#A99DC6",500);
       ctx.fillStyle="rgba(157,78,221,.25)"; ctx.strokeStyle="#C77DFF"; ctx.lineWidth=1.2;
